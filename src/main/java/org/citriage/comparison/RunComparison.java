@@ -15,7 +15,7 @@ import org.citriage.storage.SavedRun;
 
 /** Selects compatible prior executions and compares their stored JUnit observations. */
 public final class RunComparison {
-    private static final List<Field> COMPATIBILITY_FIELDS = List.of(Field.REPOSITORY, Field.WORKFLOW, Field.JOB,
+    static final List<Field> COMPATIBILITY_FIELDS = List.of(Field.REPOSITORY, Field.WORKFLOW, Field.JOB,
             Field.ENVIRONMENT, Field.OS, Field.ARCHITECTURE, Field.TOOLCHAIN, Field.DEPENDENCY_FINGERPRINT,
             Field.TEST_COMMAND, Field.TEST_CONFIGURATION);
 

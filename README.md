@@ -4,7 +4,7 @@ A Java portfolio project to help developers answer:
 
 > Why did my tests fail, and what should I investigate first?
 
-**Days 1–7 of the 15-day plan are implemented.** The CLI saves local JUnit, log, and GitHub Actions job evidence in SQLite, compares runs with eligible earlier baselines, and explains which current failures to investigate first. Saved runs retain original source bytes and numbered log evidence. See the [XML input contract](docs/JUNIT_XML_IMPORT.md), [log import contract](docs/LOG_IMPORT.md), [grouping rules](docs/GROUPING.md), [storage contract](docs/STORAGE.md), [baseline comparison](docs/COMPARISON.md), [GitHub import](docs/GITHUB_IMPORT.md), and [roadmap](ROADMAP.md).
+**Days 1–8 of the 15-day plan are implemented.** The CLI saves local JUnit, log, and GitHub Actions job evidence in SQLite. It compares compatible baselines, prioritizes investigations, and shows inconsistent test outcomes across repeated executions. See the [XML input contract](docs/JUNIT_XML_IMPORT.md), [log import contract](docs/LOG_IMPORT.md), [grouping rules](docs/GROUPING.md), [storage contract](docs/STORAGE.md), [baseline comparison](docs/COMPARISON.md), [GitHub import](docs/GITHUB_IMPORT.md), [execution history](docs/FLAKE_HISTORY.md), and [roadmap](ROADMAP.md).
 
 ## Requirements and versions
 
@@ -184,6 +184,10 @@ With Java 17 and Maven 3.9.16, `mvn test` and `mvn clean verify` each passed 284
 
 Local Maven producer runs preserved exit codes `0` and `1` and produced 13 and 14 JUnit reports respectively. Both bundles imported through a mocked GitHub client, reopened with the expected outcomes, and reimported without duplicates. The live upload and import demonstration requires the updated workflows and an Actions read token. Validation captures are in ignored `.tools/day7-validation/`.
 
+## Day 8 validation results
+
+With Java 17 and Maven 3.9.16, `mvn test` and `mvn clean verify` each passed 308 tests. The clean build used an isolated copy to preserve saved demo databases. Seventeen packaged command checks passed, including ten byte-for-byte matches with the Day 7 JAR. The offline demo reproduced all three expected outcome counts. Reopening the synthetic history after its input copies were removed left the database hash unchanged. Validation captures are in ignored `.tools/day8-validation/`.
+
 ## CLI behavior
 
 | Arguments | Standard output | Standard error | Exit code |
@@ -201,6 +205,7 @@ Local Maven producer runs preserved exit codes `0` and `1` and produced 13 and 1
 | `runs --db <database-path>` | Saved run IDs, import times, metadata, and separate XML and log totals | Empty | `0` |
 | `show-run <id> --db <database-path> [--group]` | Stored metadata, JUnit outcomes, and original log evidence | Empty | `0` |
 | `compare-runs <current-id> --db <database-path> [--baseline <baseline-id>]` | Baseline selection or exclusion reasons, JUnit comparisons, and priorities with evidence. | Empty | `0`, including comparison unavailable |
+| `flake-history <run-id> --db <database-path>` | Shared settings, included and excluded runs, per-test outcome counts, sample sizes, and evidence | Empty | `0`, including insufficient evidence |
 | Saved import with an invalid or unreadable `--metadata <path>` | Empty | Metadata file, value, or flag conflict diagnostic | `1` |
 | Database error, conflicting metadata, missing database on a query, or missing run | Empty | Database or missing-run diagnostic | `1` |
 | Missing or extra arguments, duplicate log flags, or invalid path syntax | Empty | Usage error and `--help` guidance | `2` |
@@ -275,6 +280,17 @@ java -jar target/ci-failure-triage.jar compare-runs current --db $db
 
 The comparison selects `baseline` and shows A as a new failure, D as an unseen failing test, and C as unobserved now. Supply `--baseline baseline` to request that run explicitly. The report explains any incompatibility and still lists current evidence priorities when comparison is unavailable. See the [metadata format, eligibility rules, and additional demos](docs/COMPARISON.md).
 
+## Inspect repeated test outcomes
+
+Use `flake-history` with one saved run ID. The command selects comparable executions using the same tested commit and known configuration. Its sample size uses passes, failures, and test errors. It reports skipped, missing, and ambiguous observations separately.
+
+```powershell
+java -jar target/ci-failure-triage.jar flake-history RUN_ID --db data/triage.sqlite
+.\scripts\demo-flake-history.ps1
+```
+
+Replace `RUN_ID` with a saved local run ID. The offline demo creates a fresh synthetic database with ten attempts. Its intermittent test has seven passes and three failures. Its passing and failing controls have ten passes and ten failures respectively. See the [matching rules, demo, and real rerun example](docs/FLAKE_HISTORY.md).
+
 ## Import a GitHub Actions job
 
 Use an Actions read-only token scoped to the selected repository and a completed run that uploaded a triage bundle. Replace `OWNER/REPO` and `RUN_ID` before running this command.
@@ -309,7 +325,7 @@ The workflow captures Maven output and uploads available JUnit XML and a version
 | `src/main/java/org/citriage/report/` models | Immutable source snapshot, report, test result, outcome details, diagnostic position, and parse exception. |
 | `src/main/java/org/citriage/log/` | UTF-8 reader, numbered evidence, classifier, and immutable diagnostic groups. |
 | `src/main/java/org/citriage/storage/` | SQLite repository, schema migration loader, saved run models, and observation mapping. |
-| `src/main/java/org/citriage/comparison/` | Baseline selection, test matching, and investigation priority rules. |
+| `src/main/java/org/citriage/comparison/` | Baseline selection, test matching, investigation priorities, and repeated execution history. |
 | `src/main/java/org/citriage/github/` | GitHub REST client, bundle validation, and import service. |
 | `src/main/resources/db/migrations/` | Ordered SQLite schema migrations. |
 | `src/main/resources/ci-triage.properties` | Version template; Maven replaces `${project.version}` with the POM version. |
@@ -329,6 +345,8 @@ The workflow captures Maven output and uploads available JUnit XML and a version
 | `docs/STORAGE.md` | Storage commands, run identity, migrations, and evidence semantics. |
 | `docs/COMPARISON.md` | Metadata format, compatible baseline policy, comparison outcomes, and priorities. |
 | `docs/GITHUB_IMPORT.md` | Bundle format, GitHub selection, credentials, metadata, and post-push demonstration. |
+| `docs/FLAKE_HISTORY.md` | Matching settings, test identities, outcome counts, and rerun examples. |
+| `scripts/demo-flake-history.ps1` | Offline demo using ten synthetic executions in a fresh database. |
 | `.gitignore` | Excludes build output, local tools, credentials, SQLite files, and editor/OS temporary files. Deliberately allows sanitized `.log` fixtures. |
 | `AGENTS.md` | Future Codex instructions about scope, existing work, evidence, checks, and handoffs. |
 | `ROADMAP.md` | Later implementation stages and their boundaries. |
@@ -346,6 +364,8 @@ With `--db`, the CLI saves the accepted import through `SqliteRunRepository` bef
 
 `compare-runs` evaluates candidate metadata and stored outcome counts in one read-only snapshot. It loads the current and selected runs for evidence-backed comparison and ranking.
 
+`flake-history` reads settings and observations from one read-only snapshot. It includes matching executions with the same tested commit and summarizes one unambiguous JUnit outcome per test and run.
+
 `import-github` resolves the completed job, checks the archive and its declared provenance, and reuses the local parsers and grouping rules. It saves the selected bundle and GitHub origin in one transaction.
 
 `.tools/` contains ignored local tooling/cache files when the portable setup is used. `target/` contains generated files, including the executable JAR. Neither belongs in the source commit.
@@ -357,10 +377,10 @@ Use the checkout's existing `origin` remote. Verify its URL with `git remote -v`
 ```powershell
 # Review the files and stage only project sources/documentation.
 git status --short
-git add src docs .github README.md AGENTS.md ROADMAP.md pom.xml .gitignore
+git add src docs scripts .github README.md AGENTS.md ROADMAP.md pom.xml .gitignore
 git diff --cached --check
 git diff --cached
-git commit -m "Import GitHub Actions job evidence"
+git commit -m "Add repeated test execution history"
 
 # Verify the existing destination.
 git remote -v

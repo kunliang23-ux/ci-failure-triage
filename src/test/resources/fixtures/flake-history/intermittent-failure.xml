@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="synthetic-unit">
+    <testcase classname="example.RetryTest" name="intermittent">
+        <failure type="org.opentest4j.AssertionFailedError" message="Synthetic intermittent failure" />
+    </testcase>
+    <testcase classname="example.RetryTest" name="passingControl" />
+    <testcase classname="example.RetryTest" name="failingControl">
+        <failure type="org.opentest4j.AssertionFailedError" message="Synthetic failing control" />
+    </testcase>
+</testsuite>

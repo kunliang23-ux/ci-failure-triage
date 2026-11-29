@@ -25,6 +25,8 @@ import org.apache.commons.compress.archivers.zip.UnixStat;
 import org.apache.commons.compress.archivers.zip.Zip64Mode;
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
 import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream;
+import org.citriage.comparison.FlakeHistory;
+import org.citriage.comparison.FlakeHistory.Outcome;
 import org.citriage.github.GitHubClient.Artifact;
 import org.citriage.github.GitHubClient.Job;
 import org.citriage.github.GitHubClient.WorkflowRun;
@@ -167,6 +169,26 @@ class GitHubImporterTest {
             assertEquals(1, run.junitSources());
             assertEquals(1, run.logSources());
         }
+    }
+
+    @Test
+    void historyIncludesCompletedFailedGitHubAttemptsAndCompatibleLocalExecutions() throws Exception {
+        var failure = save(scenario(200, 1, 300, "build", "failure", evidence(FAIL_LOG, FAIL_XML)));
+        var retry = save(scenario(200, 2, 301, "build", "success", evidence(PASS_LOG, PASS_XML)));
+        var localReport = new JUnitXmlParser().parse(new ReportSource("local-report.xml", bytes(PASS_XML)));
+        repository().saveReport(Optional.of("local-rerun"), retry.metadata(), localReport);
+
+        var history = new FlakeHistory().read(repository(), retry.saved().runId());
+        assertEquals(List.of(failure.saved().runId(), retry.saved().runId(), "local-rerun"),
+                history.included().stream().map(FlakeHistory.Execution::id).toList());
+        assertEquals(Optional.of("FAILURE"), history.included().get(0).conclusion());
+        assertEquals(Optional.of("1"), history.included().get(0).attempt());
+        assertEquals(Optional.of("2"), history.included().get(1).attempt());
+        var test = history.tests().get(0);
+        assertEquals(FlakeHistory.Status.OBSERVED_INCONSISTENT, test.status());
+        assertEquals(2, test.count(Outcome.PASSED));
+        assertEquals(1, test.count(Outcome.FAILED));
+        assertEquals(2, test.observations().get(0).logs().get(0).firstLine());
     }
 
     @Test

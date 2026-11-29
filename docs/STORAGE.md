@@ -28,7 +28,7 @@ Supply import options after the source path and `show-run` options after the run
 | `1` | stderr | Source read or parse error, database error, conflicting known metadata, or missing database or run. |
 | `2` | stderr | Invalid arguments with `--help` guidance. |
 
-Query commands open existing databases read-only. A missing path produces an error without creating a database. An import parses the source before opening its destination database. A database failure leaves stdout empty.
+Query commands open existing databases read-only. The execution history command reads metadata and supporting evidence from one snapshot. A missing path produces an error without creating a database. An import parses the source before opening its destination database. A database failure leaves stdout empty. See [execution history](FLAKE_HISTORY.md).
 
 ## Run identity and metadata
 

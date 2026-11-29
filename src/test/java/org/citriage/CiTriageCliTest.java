@@ -36,6 +36,7 @@ class CiTriageCliTest {
                 () -> assertTrue(result.out().contains("import-junit <report-path>")),
                 () -> assertTrue(result.out().contains("import-log <log-path> [--commit <sha>] [--environment <label>]")),
                 () -> assertTrue(result.out().contains("import-github OWNER/REPO --run-id <id>")),
+                () -> assertTrue(result.out().contains("flake-history <run-id> --db <database-path>")),
                 () -> assertTrue(result.out().contains("[--group]")),
                 () -> assertTrue(result.out().contains("JUnit XML")),
                 () -> assertEquals("", result.err()));

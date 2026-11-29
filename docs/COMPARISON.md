@@ -40,7 +40,7 @@ Use `--metadata <path>` with `--db` on either importer. A metadata file uses UTF
 | Keys | Values |
 | --- | --- |
 | `REPOSITORY`, `WORKFLOW`, `JOB`, `ENVIRONMENT`, `OS`, `ARCHITECTURE`, `TOOLCHAIN` | Explicit identifiers or labels. |
-| `DEPENDENCY_FINGERPRINT`, `TEST_COMMAND`, `TEST_CONFIGURATION` | Explicit dependency fingerprint, command, and configuration identifier. Include suite selection, shards, and other relevant inputs in the configuration identifier. |
+| `DEPENDENCY_FINGERPRINT`, `TEST_COMMAND`, `TEST_CONFIGURATION` | Explicit dependency fingerprint, command, and configuration identifier. Include suite selection, test data, seed settings, shards, and other relevant inputs in the configuration identifier. |
 | `EXECUTED_AT`, `COMPLETED_AT` | Execution start and completion as ISO-8601 timestamps with offsets, for example `2025-01-02T09:00:00Z`. Completion may equal or follow start. |
 | `CONCLUSION` | `SUCCESS`, `FAILURE`, `CANCELLED`, `TIMED_OUT`, `SKIPPED`, or `NEUTRAL`. |
 | `COMMIT`, `ATTEMPT` | Commit identifier and positive 32-bit attempt number. |

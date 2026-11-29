@@ -1,7 +1,7 @@
 # CI Failure Triage roadmap
 
 The product question is: **Why did my tests fail, and what should I investigate first?**
-The 15-day plan advances in small, testable stages. Java 17 and Maven remain the backend foundation, and JUnit supplies automated tests. Days 1–7 are implemented. See [JUnit XML import](docs/JUNIT_XML_IMPORT.md), [log import](docs/LOG_IMPORT.md), [failure grouping](docs/GROUPING.md), [SQLite storage](docs/STORAGE.md), [baseline comparison](docs/COMPARISON.md), and [GitHub import](docs/GITHUB_IMPORT.md).
+The 15-day plan advances in small, testable stages. Java 17 and Maven remain the backend foundation, and JUnit supplies automated tests. Days 1–8 are implemented. See [JUnit XML import](docs/JUNIT_XML_IMPORT.md), [log import](docs/LOG_IMPORT.md), [failure grouping](docs/GROUPING.md), [SQLite storage](docs/STORAGE.md), [baseline comparison](docs/COMPARISON.md), [GitHub import](docs/GITHUB_IMPORT.md), and [execution history](docs/FLAKE_HISTORY.md).
 
 ## Day 1: scaffold and CLI
 
@@ -56,11 +56,12 @@ Acceptance: a local report produces accurate test outcomes and useful diagnostic
 - [x] Validate the archive and provenance before saving the original files, observations, and execution metadata transactionally. Preserve a stable run ID across reimports.
 - [x] Add mocked HTTP and archive tests and a manual controlled-failure workflow for post-push demonstration.
 
-## Later: inconsistent repeated outcomes
+## Day 8: repeated execution history (implemented)
 
-- Link repeated executions by test identity and compatible execution context.
-- Show observed pass/fail changes with execution counts and evidence.
-- Describe the observation as an inconsistent outcome. A single failure or an incompatible environment does not establish flakiness or a root cause.
+- [x] Read repeated test outcomes from local and GitHub-imported runs with the same known tested commit and execution settings.
+- [x] Preserve distinct executions, separate errors from failures, and report ambiguous or missing observations.
+- [x] Show per-test sample sizes, observed inconsistencies, and stored XML and log evidence.
+- [x] Demonstrate ten synthetic attempts offline with intermittent, passing, and failing controls.
 
 ## Later: AI explanations and evaluation
 

@@ -33,11 +33,14 @@ final class TestObservations {
     }
 
     List<TestCaseResult> possibleMatches(TestCaseResult test) {
-        Optional<String> className = knownClass(test.identity());
-        return byName.getOrDefault(test.name(), List.of()).stream()
+        return possibleMatches(test.identity(), completeSuitePath(test));
+    }
+
+    List<TestCaseResult> possibleMatches(TestIdentity identity, List<String> suitePath) {
+        Optional<String> className = knownClass(identity);
+        return byName.getOrDefault(identity.testName(), List.of()).stream()
                 .filter(candidate -> classesCouldMatch(className, knownClass(candidate.identity())))
-                .filter(candidate -> !completeSuite(test) || !completeSuite(candidate)
-                        || test.suitePath().equals(candidate.suitePath()))
+                .filter(candidate -> suitesCouldMatch(suitePath, completeSuitePath(candidate)))
                 .toList();
     }
 
@@ -62,7 +65,11 @@ final class TestObservations {
         return first.isEmpty() || second.isEmpty() || first.equals(second);
     }
 
-    private static boolean completeSuite(TestCaseResult test) {
-        return !test.suitePath().isEmpty() && test.suitePath().stream().noneMatch(String::isBlank);
+    static List<String> completeSuitePath(TestCaseResult test) {
+        return test.suitePath().stream().anyMatch(String::isBlank) ? List.of() : test.suitePath();
+    }
+
+    static boolean suitesCouldMatch(List<String> first, List<String> second) {
+        return first.isEmpty() || second.isEmpty() || first.equals(second);
     }
 }

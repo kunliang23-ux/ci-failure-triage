@@ -16,6 +16,7 @@ import java.util.OptionalLong;
 import java.util.Properties;
 import java.util.Set;
 
+import org.citriage.comparison.FlakeHistory;
 import org.citriage.comparison.PriorityService;
 import org.citriage.comparison.RunComparison;
 import org.citriage.github.GitHubImporter;
@@ -68,6 +69,7 @@ public final class CiTriageCli {
                    java -jar target/ci-failure-triage.jar runs --db <database-path>
                    java -jar target/ci-failure-triage.jar show-run <id> --db <database-path> [--group]
                    java -jar target/ci-failure-triage.jar compare-runs <current-id> --db <database-path> [--baseline <baseline-id>]
+                   java -jar target/ci-failure-triage.jar flake-history <run-id> --db <database-path>
                    java -jar target/ci-failure-triage.jar [--help | --version | --report <path>]
 
             Arguments (choose one operation):
@@ -77,6 +79,7 @@ public final class CiTriageCli {
               runs                       List saved runs.
               show-run <id>               Show saved results and evidence for a run.
               compare-runs <current-id>   Compare with a compatible earlier run and prioritize investigation.
+              flake-history <run-id>      Show repeated test outcomes under matching execution settings.
               --help                      Show this help message.
               --version                   Show the application version.
               --report <path>             Compatibility alias for import-junit.
@@ -111,6 +114,7 @@ public final class CiTriageCli {
                     case "runs": return listRuns(args, out);
                     case "show-run": return showRun(args, out);
                     case "compare-runs": return compareRuns(args, out);
+                    case "flake-history": return flakeHistory(args, out);
                     default: break;
                 }
             } catch (UsageException exception) {
@@ -129,14 +133,16 @@ public final class CiTriageCli {
             if (!"--help".equals(argument) && !"--version".equals(argument)
                     && !"--report".equals(argument) && !"import-junit".equals(argument)
                     && !"import-log".equals(argument) && !"runs".equals(argument) && !"show-run".equals(argument)
-                    && !"compare-runs".equals(argument) && !"import-github".equals(argument)) {
+                    && !"compare-runs".equals(argument) && !"import-github".equals(argument)
+                    && !"flake-history".equals(argument)) {
                 return argumentError(err, "Unknown argument: '" + argument + "'.");
             }
         }
 
         if (args.length > 1) {
             return argumentError(err,
-                    "Choose only one argument: --help, --version, import-junit, --report, import-log, import-github, runs, show-run, or compare-runs.");
+                    "Choose only one argument: --help, --version, import-junit, --report, import-log, import-github, runs, "
+                            + "show-run, compare-runs, or flake-history.");
         }
 
         if (args.length == 0 || "--help".equals(args[0])) {
@@ -246,11 +252,15 @@ public final class CiTriageCli {
     }
 
     static void printEvidence(LogEvidence evidence, PrintStream out) {
+        printEvidence(evidence, "  ", out);
+    }
+
+    static void printEvidence(LogEvidence evidence, String indent, PrintStream out) {
         String range = evidence.firstLine() == evidence.lastLine() ? Integer.toString(evidence.firstLine())
                 : evidence.firstLine() + "-" + evidence.lastLine();
-        out.println("  Evidence: " + sourceName(evidence.source().name()) + ":" + range);
+        out.println(indent + "Evidence: " + sourceName(evidence.source().name()) + ":" + range);
         for (LogLine line : evidence.lines()) {
-            out.println("    " + line.number() + " | " + text(line.text()));
+            out.println(indent + "  " + line.number() + " | " + text(line.text()));
         }
     }
 
@@ -464,6 +474,16 @@ public final class CiTriageCli {
                     selection, tests, new PriorityService().prioritize(current, tests.failures()));
         });
         ComparisonOutput.print(report, out);
+        return 0;
+    }
+
+    private static int flakeHistory(String[] args, PrintStream out) throws SQLException {
+        if (args.length < 2 || missingValue(args[1])) {
+            throw new UsageException("flake-history requires a run ID.");
+        }
+        Map<String, String> options = parseOptions(args, 2, "--db");
+        var repository = new SqliteRunRepository(requiredDatabase(args[0], options));
+        FlakeHistoryOutput.print(new FlakeHistory().read(repository, args[1]), out);
         return 0;
     }
 

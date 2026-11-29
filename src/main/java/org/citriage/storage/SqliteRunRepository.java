@@ -9,7 +9,9 @@ import java.sql.SQLException;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -110,7 +112,7 @@ public final class SqliteRunRepository {
         return readSnapshot(snapshot -> snapshot.findRun(id));
     }
 
-    /** Keeps candidate facts and the selected runs consistent across a comparison. */
+    /** Keeps run metadata and evidence consistent throughout an analysis. */
     public <T> T readSnapshot(SnapshotQuery<T> query) throws SQLException {
         return database.transaction(false, connection -> query.read(new ReadSnapshot(connection)));
     }
@@ -133,6 +135,33 @@ public final class SqliteRunRepository {
                     return Optional.of(readRun(connection, id, Instant.ofEpochMilli(rows.getLong(1))));
                 }
             }
+        }
+
+        /** Reads compatibility settings without loading source snapshots for excluded runs. */
+        public Map<String, RunMetadata> metadataByRun() throws SQLException {
+            var fields = new HashMap<String, EnumMap<Field, String>>();
+            var metadata = new HashMap<String, RunMetadata>();
+            String id = null;
+            try (PreparedStatement statement = connection.prepareStatement("""
+                    SELECT r.run_id, m.field, m.value
+                    FROM runs r LEFT JOIN run_metadata m ON m.run_id = r.run_id
+                    """); ResultSet rows = statement.executeQuery()) {
+                while (rows.next()) {
+                    id = rows.getString("run_id");
+                    var values = fields.computeIfAbsent(id, ignored -> new EnumMap<>(Field.class));
+                    String field = rows.getString("field");
+                    if (field != null) {
+                        values.put(Field.valueOf(field), rows.getString("value"));
+                    }
+                }
+                for (var entry : fields.entrySet()) {
+                    id = entry.getKey();
+                    metadata.put(id, new RunMetadata(entry.getValue()));
+                }
+            } catch (IllegalArgumentException exception) {
+                throw new SQLException("Invalid saved metadata for run '" + id + "'.", exception);
+            }
+            return Map.copyOf(metadata);
         }
 
         public List<RunFacts> baselineCandidates(String currentId, Optional<String> requestedId) throws SQLException {

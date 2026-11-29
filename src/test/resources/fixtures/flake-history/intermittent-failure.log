@@ -1,0 +1,10 @@
+[INFO] Running example.RetryTest
+[ERROR] example.RetryTest.intermittent -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Synthetic intermittent failure
+    at example.RetryTest.intermittent(RetryTest.java:11)
+
+[ERROR] example.RetryTest.failingControl -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Synthetic failing control
+    at example.RetryTest.failingControl(RetryTest.java:18)
+
+[INFO] BUILD FAILURE

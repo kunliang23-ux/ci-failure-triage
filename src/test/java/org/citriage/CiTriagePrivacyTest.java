@@ -36,7 +36,8 @@ class CiTriagePrivacyTest {
         var grouped = invoke("import-log", log.toString(), "--db", db.toString(), "--run-id", "run", "--group");
         var stored = invoke("show-run", "run", "--db", db.toString(), "--group");
         var compared = invoke("compare-runs", "run", "--db", db.toString());
-        for (Result result : new Result[]{xml, grouped, stored, compared}) {
+        var history = invoke("flake-history", "run", "--db", db.toString());
+        for (Result result : new Result[]{xml, grouped, stored, compared, history}) {
             assertEquals(0, result.code(), result.err());
             assertEquals("", result.err());
             assertFalse(result.out().contains(directory.toAbsolutePath().normalize().toString()), result.out());
@@ -49,6 +50,8 @@ class CiTriagePrivacyTest {
         assertTrue(grouped.out().contains("Log: job.log"));
         assertTrue(compared.out().contains("Evidence: job.log:1"));
         assertTrue(compared.out().contains("XML diagnostic location: report.xml:"));
+        assertTrue(history.out().contains("XML diagnostic location (approximate): report.xml:"));
+        assertTrue(history.out().contains("<home>/job/trace.txt"));
 
         var run = new SqliteRunRepository(db).findRun("run").orElseThrow();
         var savedReport = run.reports().get(0).report();
