@@ -1,0 +1,4 @@
+[verify] Serializing a single configured header
+java.lang.AssertionError: projected header name ==> expected: <X-Trace-Mode> but was: <x-trace-mode>
+    at example.protocol.HeaderProjectionTest.retainsDisplayCase(HeaderProjectionTest.java:29)
+[verify] retainsDisplayCase finished with a failed assertion

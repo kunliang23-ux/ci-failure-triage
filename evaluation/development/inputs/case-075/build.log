@@ -1,0 +1,4 @@
+[test] Window 10:00:00Z to 10:05:00Z with exclusive start 10:00:00Z
+[test] Boundary event at 10:00:00Z: lower edge event included
+org.opentest4j.AssertionFailedError: selected event count ==> expected: <3> but was: <4>
+    at example.schedule.WindowSelectionTest.excludesLowerBoundary(WindowSelectionTest.java:63)

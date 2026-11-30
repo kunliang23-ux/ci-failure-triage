@@ -1,0 +1,2 @@
+[INFO] Checking Java compiler configuration
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile on project sample: Compilation failure

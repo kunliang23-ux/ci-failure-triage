@@ -1,0 +1,4 @@
+[INFO] Downloading from sandbox-cache: https://packages.example.invalid/sandbox-cache/example/image-schema/1.9.0/image-schema-1.9.0.jar
+[ERROR] Could not transfer artifact example:image-schema:jar:1.9.0 from/to sandbox-cache
+[ERROR]   Checksum validation failed, no checksums available
+[INFO] BUILD FAILURE

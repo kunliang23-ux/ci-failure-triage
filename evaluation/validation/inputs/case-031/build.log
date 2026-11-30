@@ -1,0 +1,6 @@
+[INFO] Exercising the decoder registry after bootstrap
+[ERROR] example.codec.RegistryRecoveryTest.reusesRegistry -- Time elapsed: 0.008 s <<< ERROR!
+java.lang.NoClassDefFoundError: Could not initialize class example.codec.DecoderRegistry
+    at example.codec.RegistryRecoveryTest.reusesRegistry(RegistryRecoveryTest.java:48)
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: unsupported fixture format 'compact-v9' [in thread "main"]
+    at example.codec.DecoderRegistry.<clinit>(DecoderRegistry.java:19)

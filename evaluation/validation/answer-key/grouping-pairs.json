@@ -1,0 +1,92 @@
+[
+    {
+        "id":  "pair-005",
+        "same_group":  true,
+        "reason":  "Both records contain the same compiler location and Optional\u003cString\u003e-to-String type mismatch.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  2,
+                              "quote":  "[ERROR] src/main/java/example/text/TemplateOptions.java:[29,16] incompatible types: java.util.Optional\u003cjava.lang.String\u003e cannot be converted to java.lang.String"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  2,
+                               "end_line":  2,
+                               "quote":  "[ERROR] src/main/java/example/text/TemplateOptions.java:[29,16] incompatible types: java.util.Optional\u003cjava.lang.String\u003e cannot be converted to java.lang.String"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-007",
+        "same_group":  true,
+        "reason":  "Both diagnostics compare the same text values with the same exception and message after removing presentation and stack frames.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  4,
+                              "quote":  "[ERROR] example.receipt.ReceiptFormattingTest.preservesScale -- Time elapsed: 0.018 s \u003c\u003c\u003c FAILURE!\norg.opentest4j.AssertionFailedError: printed decimal ==\u003e expected: \u003c12.30\u003e but was: \u003c12.3\u003e\n    at example.receipt.ReceiptFormattingTest.preservesScale(ReceiptFormattingTest.java:44)"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  2,
+                               "end_line":  4,
+                               "quote":  "[ERROR] example.receipt.ReceiptExportTest.writesScaledValue -- Time elapsed: 0.024 s \u003c\u003c\u003c FAILURE!\n[ERROR] org.opentest4j.AssertionFailedError: printed decimal ==\u003e expected: \u003c12.30\u003e but was: \u003c12.3\u003e\n    at example.receipt.ReceiptExportTest.writesScaledValue(ReceiptExportTest.java:61)"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-011",
+        "same_group":  false,
+        "reason":  "The same initialization wrapper has different nested configuration failures. Both are UNKNOWN singletons.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  6,
+                              "quote":  "[ERROR] example.codec.RegistryRecoveryTest.reusesRegistry -- Time elapsed: 0.008 s \u003c\u003c\u003c ERROR!\njava.lang.NoClassDefFoundError: Could not initialize class example.codec.DecoderRegistry\n    at example.codec.RegistryRecoveryTest.reusesRegistry(RegistryRecoveryTest.java:33)\nCaused by: java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: required fixture format property was empty [in thread \"main\"]\n    at example.codec.DecoderRegistry.\u003cclinit\u003e(DecoderRegistry.java:19)"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  2,
+                               "end_line":  6,
+                               "quote":  "[ERROR] example.codec.RegistryRecoveryTest.reusesRegistry -- Time elapsed: 0.008 s \u003c\u003c\u003c ERROR!\njava.lang.NoClassDefFoundError: Could not initialize class example.codec.DecoderRegistry\n    at example.codec.RegistryRecoveryTest.reusesRegistry(RegistryRecoveryTest.java:48)\nCaused by: java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: unsupported fixture format \u0027compact-v9\u0027 [in thread \"main\"]\n    at example.codec.DecoderRegistry.\u003cclinit\u003e(DecoderRegistry.java:19)"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-012",
+        "same_group":  false,
+        "reason":  "The wrapper is identical and the nested timeout budget differs, 150 ms versus 250 ms.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  6,
+                              "quote":  "[ERROR] example.channel.HandshakeBudgetTest.readsPeerHandshake -- Time elapsed: 0.150 s \u003c\u003c\u003c ERROR!\njavax.net.ssl.SSLHandshakeException: handshake did not complete\n    at example.channel.HandshakeBudgetTest.readsPeerHandshake(HandshakeBudgetTest.java:48)\nCaused by: java.net.SocketTimeoutException: handshake read timed out after 150 ms\n    at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:288)"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  2,
+                               "end_line":  6,
+                               "quote":  "[ERROR] example.channel.HandshakeBudgetTest.readsPeerHandshake -- Time elapsed: 0.250 s \u003c\u003c\u003c ERROR!\njavax.net.ssl.SSLHandshakeException: handshake did not complete\n    at example.channel.HandshakeBudgetTest.readsPeerHandshake(HandshakeBudgetTest.java:48)\nCaused by: java.net.SocketTimeoutException: handshake read timed out after 250 ms\n    at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:288)"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-015",
+        "same_group":  true,
+        "reason":  "The same missing class, wrapper, and cause recur in a rerun. The stack position differs.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  6,
+                              "quote":  "[ERROR] example.storage.StoreDriverTest.opensBatchStore -- Time elapsed: 0.032 s \u003c\u003c\u003c ERROR!\njava.lang.NoClassDefFoundError: example/storage/BatchDriver\n    at example.storage.StoreDriverTest.opensBatchStore(StoreDriverTest.java:34)\nCaused by: java.lang.ClassNotFoundException: example.storage.BatchDriver\n    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  2,
+                               "end_line":  6,
+                               "quote":  "[ERROR] example.storage.StoreDriverTest.opensBatchStore -- Time elapsed: 0.032 s \u003c\u003c\u003c ERROR!\njava.lang.NoClassDefFoundError: example/storage/BatchDriver\n    at example.storage.StoreDriverTest.opensBatchStore(StoreDriverTest.java:42)\nCaused by: java.lang.ClassNotFoundException: example.storage.BatchDriver\n    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)"
+                           },
+        "review_status":  "reviewed"
+    }
+]

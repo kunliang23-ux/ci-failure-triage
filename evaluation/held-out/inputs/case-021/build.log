@@ -1,0 +1,5 @@
+[INFO] Compiling the math client module
+[ERROR] COMPILATION ERROR :
+[ERROR] src/main/java/example/math/client/VectorView.java:[5,20] package example.math.spi is not visible
+  (package example.math.spi is declared in module example.math.engine, which does not export it to module example.math.client)
+[INFO] BUILD FAILURE

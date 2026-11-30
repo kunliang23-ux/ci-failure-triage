@@ -1,0 +1,5 @@
+[INFO] Looking up the writer declared by the test service registry
+[ERROR] example.export.WriterDiscoveryTest.loadsConfiguredWriter -- Time elapsed: 0.012 s <<< ERROR!
+java.util.ServiceConfigurationError: example.spi.Writer: Provider example.adapters.BufferedWriter not found
+    at java.base/java.util.ServiceLoader.fail(ServiceLoader.java:593)
+    at example.export.WriterDiscoveryTest.loadsConfiguredWriter(WriterDiscoveryTest.java:64)

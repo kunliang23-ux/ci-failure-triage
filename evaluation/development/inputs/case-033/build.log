@@ -1,0 +1,3 @@
+[INFO] Starting forked integration worker
+[ERROR] The forked VM terminated without properly saying goodbye. VM crash or System.exit called?
+[ERROR] Process Exit Code: 137

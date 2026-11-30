@@ -4,7 +4,7 @@ A Java portfolio project to help developers answer:
 
 > Why did my tests fail, and what should I investigate first?
 
-**Days 1–8 of the 15-day plan are implemented.** The CLI saves local JUnit, log, and GitHub Actions job evidence in SQLite. It compares compatible baselines, prioritizes investigations, and shows inconsistent test outcomes across repeated executions. See the [XML input contract](docs/JUNIT_XML_IMPORT.md), [log import contract](docs/LOG_IMPORT.md), [grouping rules](docs/GROUPING.md), [storage contract](docs/STORAGE.md), [baseline comparison](docs/COMPARISON.md), [GitHub import](docs/GITHUB_IMPORT.md), [execution history](docs/FLAKE_HISTORY.md), and [roadmap](ROADMAP.md).
+**Days 1–9 of the 15-day plan are implemented.** The CLI saves local JUnit, log, and GitHub Actions job evidence in SQLite. It compares compatible baselines, prioritizes investigations, and shows inconsistent test outcomes across repeated executions. Day 9 adds a draft evaluation dataset pending review. See the [XML input contract](docs/JUNIT_XML_IMPORT.md), [log import contract](docs/LOG_IMPORT.md), [grouping rules](docs/GROUPING.md), [storage contract](docs/STORAGE.md), [baseline comparison](docs/COMPARISON.md), [GitHub import](docs/GITHUB_IMPORT.md), [execution history](docs/FLAKE_HISTORY.md), [evaluation dataset](evaluation/README.md), and [roadmap](ROADMAP.md).
 
 ## Requirements and versions
 
@@ -303,6 +303,16 @@ java -jar target/ci-failure-triage.jar show-run LOCAL_RUN_ID --db data/triage.sq
 ```
 
 The command reads `GITHUB_TOKEN` and prints the saved local run ID. Use that ID for `show-run`. Supply `--attempt <number>` for an earlier attempt and `--job-id <id>` to select a job when the attempt has multiple jobs. The importer validates the bundle, stores it transactionally, and reports when the same execution is already present. A failed job can be imported even when its only evidence is a log. See the [bundle contract and real-run demonstration](docs/GITHUB_IMPORT.md).
+
+## Validate the evaluation dataset
+
+The Day 9 draft has 80 synthetic cases and 15 labeled grouping pairs with separate development, validation, and held-out inputs and answer keys. Run the offline validator from the repository root.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\evaluation\validate.ps1
+```
+
+The guide covers evidence labels, split integrity, and human review before freezing. [Evaluation guide](evaluation/README.md)
 
 ## GitHub Actions CI
 

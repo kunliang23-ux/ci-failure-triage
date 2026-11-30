@@ -1,0 +1,2 @@
+[ERROR] src/main/java/example/index/SegmentReader.java:[24,12] method seek in class example.index.Registry cannot be applied to given types;
+[ERROR]   required:

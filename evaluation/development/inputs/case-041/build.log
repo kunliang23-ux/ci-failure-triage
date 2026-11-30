@@ -1,0 +1,3 @@
+[test] Validating fixture record parsing
+java.lang.IllegalArgumentException: cannot decode fixture record
+[collector] Nested decoder diagnostics unavailable

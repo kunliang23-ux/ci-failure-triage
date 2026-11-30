@@ -1,0 +1,6 @@
+> Task :scheduler:compileJava FAILED
+src/main/java/example/schedule/TaskGraph.java:9: error: package example.clock.api is not visible
+import example.clock.api.TickSource;
+                        ^
+  (package example.clock.api is declared in module example.clock, but module example.scheduler does not read it)
+1 error

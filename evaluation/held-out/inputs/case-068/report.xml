@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.queue.AckLatchTest" tests="1" failures="0" errors="1" skipped="0" time="0.081">
+  <testcase classname="example.queue.AckLatchTest" name="acknowledgesOneRecord" time="0.081">
+    <error type="org.junit.runners.model.TestTimedOutException" message="test timed out after 80 milliseconds">org.junit.runners.model.TestTimedOutException: test timed out after 80 milliseconds
+    at example.queue.AckLatchTest.acknowledgesOneRecord(AckLatchTest.java:26)</error>
+  </testcase>
+</testsuite>

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "pair-005",
+    "left_case": "case-066",
+    "right_case": "case-017"
+  },
+  {
+    "id": "pair-007",
+    "left_case": "case-030",
+    "right_case": "case-023"
+  },
+  {
+    "id": "pair-011",
+    "left_case": "case-080",
+    "right_case": "case-031"
+  },
+  {
+    "id": "pair-012",
+    "left_case": "case-009",
+    "right_case": "case-064"
+  },
+  {
+    "id": "pair-015",
+    "left_case": "case-069",
+    "right_case": "case-050"
+  }
+]

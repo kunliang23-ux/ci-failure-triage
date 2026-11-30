@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.export.WriterDiscoveryTest" tests="1" failures="0" errors="1" skipped="0" time="0.012">
+  <testcase classname="example.export.WriterDiscoveryTest" name="loadsConfiguredWriter" time="0.012">
+    <error type="java.util.ServiceConfigurationError" message="example.spi.Writer: Provider example.adapters.BufferedWriter not found">java.util.ServiceConfigurationError: example.spi.Writer: Provider example.adapters.BufferedWriter not found
+    at example.export.WriterDiscoveryTest.loadsConfiguredWriter(WriterDiscoveryTest.java:64)</error>
+  </testcase>
+</testsuite>

@@ -1,7 +1,7 @@
 # CI Failure Triage roadmap
 
 The product question is: **Why did my tests fail, and what should I investigate first?**
-The 15-day plan advances in small, testable stages. Java 17 and Maven remain the backend foundation, and JUnit supplies automated tests. Days 1–8 are implemented. See [JUnit XML import](docs/JUNIT_XML_IMPORT.md), [log import](docs/LOG_IMPORT.md), [failure grouping](docs/GROUPING.md), [SQLite storage](docs/STORAGE.md), [baseline comparison](docs/COMPARISON.md), [GitHub import](docs/GITHUB_IMPORT.md), and [execution history](docs/FLAKE_HISTORY.md).
+The 15-day plan advances in small, testable stages. Java 17 and Maven remain the backend foundation, and JUnit supplies automated tests. Days 1–9 are implemented. See [JUnit XML import](docs/JUNIT_XML_IMPORT.md), [log import](docs/LOG_IMPORT.md), [failure grouping](docs/GROUPING.md), [SQLite storage](docs/STORAGE.md), [baseline comparison](docs/COMPARISON.md), [GitHub import](docs/GITHUB_IMPORT.md), [execution history](docs/FLAKE_HISTORY.md), and [evaluation data](evaluation/README.md).
 
 ## Day 1: scaffold and CLI
 
@@ -63,13 +63,19 @@ Acceptance: a local report produces accurate test outcomes and useful diagnostic
 - [x] Show per-test sample sizes, observed inconsistencies, and stored XML and log evidence.
 - [x] Demonstrate ten synthetic attempts offline with intermittent, passing, and failing controls.
 
+## Day 9: labeled evaluation dataset (draft ready)
+
+- [x] Label 80 synthetic cases and 15 grouping pairs with separate inputs, evidence-grounded answer keys, and family-aware splits.
+- [x] Version the corpus and validate case IDs, files, categories, citations, split membership, counts, and hashes offline.
+- [ ] Complete human review and freeze the labels before tuning.
+
 ## Later: AI explanations and evaluation
 
 - Place optional AI integration behind an interface; obtain credentials from the environment.
 - Give explanations only from supplied evidence and require citations to exact log lines.
 - Validate citation ranges against stored source text and return **insufficient evidence** when support is inadequate.
 - Treat imported logs as untrusted data. Keep prompts, model versions, and explanation provenance available for evaluation.
-- Build a labeled, sanitized evaluation set with a held-out portion. Compare rules-only and AI-assisted classification, grouping, unsupported claims, citation accuracy, and abstention behavior.
+- In Day 14, use the frozen Day 9 dataset to compare rules-only and AI-assisted classification, grouping, unsupported claims, citation accuracy, suggested next steps, and abstention behavior.
 - Record costs and latency alongside accuracy; document limits before claiming improvements.
 
 ## Later: web API

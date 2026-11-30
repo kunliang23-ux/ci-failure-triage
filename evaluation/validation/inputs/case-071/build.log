@@ -1,0 +1,3 @@
+[ERROR] example.codec.RegistryRecoveryTest.reusesRegistry -- Time elapsed: 0.007 s <<< ERROR!
+java.lang.NoClassDefFoundError: Could not initialize class example.codec.DecoderRegistry
+[collector] Initial failure was outside the retained window

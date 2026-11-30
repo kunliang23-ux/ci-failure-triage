@@ -1,0 +1,417 @@
+[
+    {
+        "id":  "case-007",
+        "template_id":  "template-004",
+        "execution_group":  "execution-013",
+        "bug_family":  "decimal-scale-loss",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The exporter emits an AssertionError without the compared field contents.",
+        "acceptable_next_steps":  [
+                                      "Open the full test report so both serialized strings can be compared.",
+                                      "Capture the original decimal value, output text, and formatting configuration."
+                                  ],
+        "missing_information":  [
+                                    "The expected and actual serialized strings.",
+                                    "The formatting step that produced the field."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-009",
+        "template_id":  "template-007",
+        "execution_group":  "execution-019",
+        "bug_family":  "handshake-deadline",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated handshake aborts when its underlying socket read exceeds the declared deadline.",
+        "acceptable_next_steps":  [
+                                      "Compare the fixture peer\u0027s handshake record timing with the socket read budget.",
+                                      "Check the last handshake stage reached by each side before the timeout."
+                                  ],
+        "expected_observation":  "The handshake could not complete because its read timed out after 150 ms.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  6,
+                              "quote":  "[test] Connection established; waiting for the fixture peer\u0027s handshake record\n[ERROR] example.channel.HandshakeBudgetTest.readsPeerHandshake -- Time elapsed: 0.150 s \u003c\u003c\u003c ERROR!\njavax.net.ssl.SSLHandshakeException: handshake did not complete\n    at example.channel.HandshakeBudgetTest.readsPeerHandshake(HandshakeBudgetTest.java:48)\nCaused by: java.net.SocketTimeoutException: handshake read timed out after 150 ms\n    at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:288)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-017",
+        "template_id":  "template-006",
+        "execution_group":  "execution-017",
+        "bug_family":  "explicit-type-mismatch",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The compiler catches an Optional\u003cString\u003e expression used in a String context.",
+        "acceptable_next_steps":  [
+                                      "Inspect the declaration and the returned type at line 29.",
+                                      "Check how the caller should handle absent values before converting to a plain String."
+                                  ],
+        "expected_observation":  "TemplateOptions.java line 29 requires String and supplies Optional\u003cString\u003e.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  2,
+                              "quote":  "[ERROR] src/main/java/example/text/TemplateOptions.java:[29,16] incompatible types: java.util.Optional\u003cjava.lang.String\u003e cannot be converted to java.lang.String"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-023",
+        "template_id":  "template-004",
+        "execution_group":  "execution-012",
+        "bug_family":  "decimal-scale-loss",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated renderer strips the trailing decimal zero before a text comparison.",
+        "acceptable_next_steps":  [
+                                      "Compare the decimal value and scale immediately before and after formatting.",
+                                      "Inspect the expected two-place formatting at the receipt serialization boundary."
+                                  ],
+        "expected_observation":  "ReceiptExportTest.writesScaledValue expected the text 12.30 and got 12.3. The numeric value agrees and the scale differs.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  4,
+                              "quote":  "[ERROR] example.receipt.ReceiptExportTest.writesScaledValue -- Time elapsed: 0.024 s \u003c\u003c\u003c FAILURE!\n[ERROR] org.opentest4j.AssertionFailedError: printed decimal ==\u003e expected: \u003c12.30\u003e but was: \u003c12.3\u003e\n    at example.receipt.ReceiptExportTest.writesScaledValue(ReceiptExportTest.java:61)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-030",
+        "template_id":  "template-004",
+        "execution_group":  "execution-011",
+        "bug_family":  "decimal-scale-loss",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated renderer strips the trailing decimal zero before a text comparison.",
+        "acceptable_next_steps":  [
+                                      "Compare the decimal value and scale immediately before and after formatting.",
+                                      "Inspect the expected two-place formatting at the receipt serialization boundary."
+                                  ],
+        "expected_observation":  "ReceiptFormattingTest.preservesScale expected the text 12.30 and got 12.3. The numeric value agrees and the scale differs.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  4,
+                              "quote":  "[ERROR] example.receipt.ReceiptFormattingTest.preservesScale -- Time elapsed: 0.018 s \u003c\u003c\u003c FAILURE!\norg.opentest4j.AssertionFailedError: printed decimal ==\u003e expected: \u003c12.30\u003e but was: \u003c12.3\u003e\n    at example.receipt.ReceiptFormattingTest.preservesScale(ReceiptFormattingTest.java:44)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-031",
+        "template_id":  "template-009",
+        "execution_group":  "execution-027",
+        "bug_family":  "initializer-crash",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated class is present and unusable after its static initializer rejects configuration. The taxonomy has no initialization category.",
+        "acceptable_next_steps":  [
+                                      "Find the first failure in DecoderRegistry\u0027s static initializer and inspect the test\u0027s format configuration.",
+                                      "Reproduce in a fresh process to capture the original initialization exception."
+                                  ],
+        "expected_observation":  "DecoderRegistry fails to initialize. Its static initializer reports the problem \u0027unsupported fixture format \u0027compact-v9\u0027\u0027.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  6,
+                              "quote":  "[ERROR] example.codec.RegistryRecoveryTest.reusesRegistry -- Time elapsed: 0.008 s \u003c\u003c\u003c ERROR!\njava.lang.NoClassDefFoundError: Could not initialize class example.codec.DecoderRegistry\n    at example.codec.RegistryRecoveryTest.reusesRegistry(RegistryRecoveryTest.java:48)\nCaused by: java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: unsupported fixture format \u0027compact-v9\u0027 [in thread \"main\"]\n    at example.codec.DecoderRegistry.\u003cclinit\u003e(DecoderRegistry.java:19)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-042",
+        "template_id":  "template-006",
+        "execution_group":  "execution-018",
+        "bug_family":  "explicit-type-mismatch",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The fixture lambda returns String where its target functional interface requires Duration.",
+        "acceptable_next_steps":  [
+                                      "Check the target functional interface and the expression returned by the lambda.",
+                                      "Verify whether the test is meant to provide a formatted string or a Duration value."
+                                  ],
+        "expected_observation":  "The MapperTest lambda\u0027s returned String conflicts with the expected Duration type.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  3,
+                              "quote":  "[ERROR] src/test/java/example/text/MapperTest.java:[33,24] incompatible types: bad return type in lambda expression\n[ERROR]     java.lang.String cannot be converted to java.time.Duration"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-044",
+        "template_id":  "template-007",
+        "execution_group":  "execution-022",
+        "bug_family":  "handshake-deadline",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated channel progresses beyond the first handshake reply and then exceeds the next-read budget.",
+        "acceptable_next_steps":  [
+                                      "Inspect the peer state immediately after sending the hello record.",
+                                      "Measure the next record\u0027s send time and verify the corresponding read deadline."
+                                  ],
+        "expected_observation":  "The peer hello arrived. The test timed out after 300 ms waiting for the next handshake record.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  4,
+                              "quote":  "[test] Peer hello received; waiting for the next handshake record\njavax.net.ssl.SSLHandshakeException: handshake stopped after peer hello\nCaused by: java.net.SocketTimeoutException: next handshake record absent after 300 ms\n    at example.channel.HandshakeBudgetTest.continuesAfterHello(HandshakeBudgetTest.java:81)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-045",
+        "template_id":  "template-020",
+        "execution_group":  "execution-058",
+        "bug_family":  "runtime-driver-absent",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated test classpath omits the JAR that provides example.storage.StreamDriver.",
+        "acceptable_next_steps":  [
+                                      "Inspect the test-runtime classpath for the artifact that supplies StreamDriver.",
+                                      "Compare the dependency declaration and scope with the resolved test classpath."
+                                  ],
+        "expected_observation":  "The test attempts to load example.storage.StreamDriver and its class loader reports ClassNotFoundException.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  6,
+                              "quote":  "[ERROR] example.storage.StoreDriverTest.opensStreamStore -- Time elapsed: 0.032 s \u003c\u003c\u003c ERROR!\njava.lang.NoClassDefFoundError: example/storage/StreamDriver\n    at example.storage.StoreDriverTest.opensStreamStore(StoreDriverTest.java:68)\nCaused by: java.lang.ClassNotFoundException: example.storage.StreamDriver\n    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-050",
+        "template_id":  "template-020",
+        "execution_group":  "execution-057",
+        "bug_family":  "runtime-driver-absent",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated test classpath omits the JAR that provides example.storage.BatchDriver.",
+        "acceptable_next_steps":  [
+                                      "Inspect the test-runtime classpath for the artifact that supplies BatchDriver.",
+                                      "Compare the dependency declaration and scope with the resolved test classpath."
+                                  ],
+        "expected_observation":  "The test attempts to load example.storage.BatchDriver and its class loader reports ClassNotFoundException.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  6,
+                              "quote":  "[ERROR] example.storage.StoreDriverTest.opensBatchStore -- Time elapsed: 0.032 s \u003c\u003c\u003c ERROR!\njava.lang.NoClassDefFoundError: example/storage/BatchDriver\n    at example.storage.StoreDriverTest.opensBatchStore(StoreDriverTest.java:42)\nCaused by: java.lang.ClassNotFoundException: example.storage.BatchDriver\n    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-064",
+        "template_id":  "template-007",
+        "execution_group":  "execution-020",
+        "bug_family":  "handshake-deadline",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated handshake aborts when its underlying socket read exceeds the declared deadline.",
+        "acceptable_next_steps":  [
+                                      "Compare the fixture peer\u0027s handshake record timing with the socket read budget.",
+                                      "Check the last handshake stage reached by each side before the timeout."
+                                  ],
+        "expected_observation":  "The handshake could not complete because its read timed out after 250 ms.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  6,
+                              "quote":  "[test] Connection established; waiting for the fixture peer\u0027s handshake record\n[ERROR] example.channel.HandshakeBudgetTest.readsPeerHandshake -- Time elapsed: 0.250 s \u003c\u003c\u003c ERROR!\njavax.net.ssl.SSLHandshakeException: handshake did not complete\n    at example.channel.HandshakeBudgetTest.readsPeerHandshake(HandshakeBudgetTest.java:48)\nCaused by: java.net.SocketTimeoutException: handshake read timed out after 250 ms\n    at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:288)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-066",
+        "template_id":  "template-006",
+        "execution_group":  "execution-017",
+        "bug_family":  "explicit-type-mismatch",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The compiler catches an Optional\u003cString\u003e expression used in a String context.",
+        "acceptable_next_steps":  [
+                                      "Inspect the declaration and the returned type at line 29.",
+                                      "Check how the caller should handle absent values before converting to a plain String."
+                                  ],
+        "expected_observation":  "TemplateOptions.java line 29 requires String and supplies Optional\u003cString\u003e.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  2,
+                              "quote":  "[ERROR] src/main/java/example/text/TemplateOptions.java:[29,16] incompatible types: java.util.Optional\u003cjava.lang.String\u003e cannot be converted to java.lang.String"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-067",
+        "template_id":  "template-007",
+        "execution_group":  "execution-021",
+        "bug_family":  "handshake-deadline",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The truncated record identifies expiration during a handshake test and omits the phase and timing.",
+        "acceptable_next_steps":  [
+                                      "Capture the peer trace and the configured handshake timeout for the failing test."
+                                  ],
+        "missing_information":  [
+                                    "The deadline duration and the handshake stage reached.",
+                                    "The peer-side events before the timeout."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-069",
+        "template_id":  "template-020",
+        "execution_group":  "execution-057",
+        "bug_family":  "runtime-driver-absent",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated test classpath omits the JAR that provides example.storage.BatchDriver.",
+        "acceptable_next_steps":  [
+                                      "Inspect the test-runtime classpath for the artifact that supplies BatchDriver.",
+                                      "Compare the dependency declaration and scope with the resolved test classpath."
+                                  ],
+        "expected_observation":  "The test attempts to load example.storage.BatchDriver and its class loader reports ClassNotFoundException.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  6,
+                              "quote":  "[ERROR] example.storage.StoreDriverTest.opensBatchStore -- Time elapsed: 0.032 s \u003c\u003c\u003c ERROR!\njava.lang.NoClassDefFoundError: example/storage/BatchDriver\n    at example.storage.StoreDriverTest.opensBatchStore(StoreDriverTest.java:34)\nCaused by: java.lang.ClassNotFoundException: example.storage.BatchDriver\n    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-071",
+        "template_id":  "template-009",
+        "execution_group":  "execution-028",
+        "bug_family":  "initializer-crash",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The wrapper identifies a failed initialization and the preceding initializer exception is missing.",
+        "acceptable_next_steps":  [
+                                      "Recover the first initialization failure from earlier output or repeat the test in a new JVM."
+                                  ],
+        "missing_information":  [
+                                    "The original initializer exception and its message.",
+                                    "The configuration observed by the initializer."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-080",
+        "template_id":  "template-009",
+        "execution_group":  "execution-026",
+        "bug_family":  "initializer-crash",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated class is present and unusable after its static initializer rejects configuration. The taxonomy has no initialization category.",
+        "acceptable_next_steps":  [
+                                      "Find the first failure in DecoderRegistry\u0027s static initializer and inspect the test\u0027s format configuration.",
+                                      "Reproduce in a fresh process to capture the original initialization exception."
+                                  ],
+        "expected_observation":  "DecoderRegistry fails to initialize. Its static initializer reports the problem \u0027required fixture format property was empty\u0027.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  6,
+                              "quote":  "[ERROR] example.codec.RegistryRecoveryTest.reusesRegistry -- Time elapsed: 0.008 s \u003c\u003c\u003c ERROR!\njava.lang.NoClassDefFoundError: Could not initialize class example.codec.DecoderRegistry\n    at example.codec.RegistryRecoveryTest.reusesRegistry(RegistryRecoveryTest.java:33)\nCaused by: java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: required fixture format property was empty [in thread \"main\"]\n    at example.codec.DecoderRegistry.\u003cclinit\u003e(DecoderRegistry.java:19)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    }
+]

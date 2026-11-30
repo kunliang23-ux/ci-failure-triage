@@ -1,0 +1,5 @@
+[INFO] Cart fixture: subtotal=30, credit=5, expected payable=25
+[ERROR] example.CartTest.appliesCredit -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: payable after credit ==> expected: <25> but was: <30>
+    at example.CartTest.appliesCredit(CartTest.java:54)
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0

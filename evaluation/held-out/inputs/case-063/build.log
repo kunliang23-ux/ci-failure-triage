@@ -1,0 +1,5 @@
+[test] Binding fixture listener to 127.0.0.1:9010
+[ERROR] example.preview.ListenerLifecycleTest.startsPreviewListener -- Time elapsed: 0.004 s <<< ERROR!
+java.net.BindException: Address already in use
+    at java.base/sun.nio.ch.Net.bind0(Native Method)
+    at example.preview.ListenerLifecycleTest.startsPreviewListener(ListenerLifecycleTest.java:40)

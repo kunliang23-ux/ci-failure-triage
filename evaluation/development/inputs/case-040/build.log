@@ -1,0 +1,4 @@
+[test] Polling fixture state every 100 ms
+[test] Final observation before expiry: cursor=18
+org.awaitility.core.ConditionTimeoutException: Condition with alias 'backfill cursor reaches 20' didn't complete within 2 seconds
+    at example.async.ReadinessPollingTest.waitsForCursor(ReadinessPollingTest.java:44)

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.codec.RegistryRecoveryTest" tests="1" failures="0" errors="1" skipped="0" time="0.008">
+  <testcase classname="example.codec.RegistryRecoveryTest" name="reusesRegistry" time="0.008">
+    <error type="java.lang.NoClassDefFoundError" message="Could not initialize class example.codec.DecoderRegistry">java.lang.NoClassDefFoundError: Could not initialize class example.codec.DecoderRegistry
+    at example.codec.RegistryRecoveryTest.reusesRegistry(RegistryRecoveryTest.java:48)</error>
+  </testcase>
+</testsuite>

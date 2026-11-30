@@ -1,0 +1,5 @@
+[INFO] Checking a fixed-width receipt value with two decimal places
+[ERROR] example.receipt.ReceiptExportTest.writesScaledValue -- Time elapsed: 0.024 s <<< FAILURE!
+[ERROR] org.opentest4j.AssertionFailedError: printed decimal ==> expected: <12.30> but was: <12.3>
+    at example.receipt.ReceiptExportTest.writesScaledValue(ReceiptExportTest.java:61)
+[INFO] BUILD FAILURE

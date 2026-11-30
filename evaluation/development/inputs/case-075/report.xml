@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.schedule.WindowSelectionTest" tests="1" failures="1" errors="0" skipped="0" time="0.021">
+  <testcase classname="example.schedule.WindowSelectionTest" name="excludesLowerBoundary" time="0.021">
+    <failure type="org.opentest4j.AssertionFailedError" message="selected event count ==&gt; expected: &lt;3&gt; but was: &lt;4&gt;">org.opentest4j.AssertionFailedError: selected event count ==&gt; expected: &lt;3&gt; but was: &lt;4&gt;
+    at example.schedule.WindowSelectionTest.excludesLowerBoundary(WindowSelectionTest.java:63)</failure>
+  </testcase>
+</testsuite>

@@ -1,0 +1,3 @@
+[test] Selecting events from a synthetic clock sequence
+org.opentest4j.AssertionFailedError: window expectation failed
+    at example.schedule.WindowSelectionTest.selectsEvents(WindowSelectionTest.java:81)

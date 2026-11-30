@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.preview.ListenerLifecycleTest" tests="1" failures="0" errors="1" skipped="0" time="0.004">
+  <testcase classname="example.preview.ListenerLifecycleTest" name="startsPreviewListener" time="0.004">
+    <error type="java.net.BindException" message="Address already in use">java.net.BindException: Address already in use
+    at example.preview.ListenerLifecycleTest.startsPreviewListener(ListenerLifecycleTest.java:40)</error>
+  </testcase>
+</testsuite>

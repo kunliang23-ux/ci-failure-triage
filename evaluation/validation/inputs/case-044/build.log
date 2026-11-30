@@ -1,0 +1,4 @@
+[test] Peer hello received; waiting for the next handshake record
+javax.net.ssl.SSLHandshakeException: handshake stopped after peer hello
+Caused by: java.net.SocketTimeoutException: next handshake record absent after 300 ms
+    at example.channel.HandshakeBudgetTest.continuesAfterHello(HandshakeBudgetTest.java:81)

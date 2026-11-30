@@ -1,0 +1,4 @@
+[test] Polling fixture state every 100 ms
+[test] Final observation before expiry: ready=false
+org.awaitility.core.ConditionTimeoutException: Condition with alias 'cache becomes ready' didn't complete within 2 seconds
+    at example.async.ReadinessPollingTest.reportsCacheReady(ReadinessPollingTest.java:44)

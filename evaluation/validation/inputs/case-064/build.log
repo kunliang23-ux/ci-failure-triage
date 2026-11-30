@@ -1,0 +1,6 @@
+[test] Connection established; waiting for the fixture peer's handshake record
+[ERROR] example.channel.HandshakeBudgetTest.readsPeerHandshake -- Time elapsed: 0.250 s <<< ERROR!
+javax.net.ssl.SSLHandshakeException: handshake did not complete
+    at example.channel.HandshakeBudgetTest.readsPeerHandshake(HandshakeBudgetTest.java:48)
+Caused by: java.net.SocketTimeoutException: handshake read timed out after 250 ms
+    at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:288)

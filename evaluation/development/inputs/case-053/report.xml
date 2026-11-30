@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.protocol.HeaderProjectionTest" tests="1" failures="1" errors="0" skipped="0" time="0.021">
+  <testcase classname="example.protocol.HeaderProjectionTest" name="retainsDisplayCase" time="0.021">
+    <failure type="java.lang.AssertionError" message="projected header name ==&gt; expected: &lt;X-Trace-Mode&gt; but was: &lt;x-trace-mode&gt;">java.lang.AssertionError: projected header name ==&gt; expected: &lt;X-Trace-Mode&gt; but was: &lt;x-trace-mode&gt;
+    at example.protocol.HeaderProjectionTest.retainsDisplayCase(HeaderProjectionTest.java:29)</failure>
+  </testcase>
+</testsuite>

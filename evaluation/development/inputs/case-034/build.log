@@ -1,0 +1,5 @@
+[INFO] Retry of example.InventoryTest
+[ERROR] example.InventoryTest.waitsForInventory -- Time elapsed: 0.052 s <<< ERROR!
+[ERROR]   java.util.concurrent.TimeoutException: waitsForInventory() timed out after 50 milliseconds
+    at example.InventoryTest.waitsForInventory(InventoryTest.java:46)
+[INFO] BUILD FAILURE

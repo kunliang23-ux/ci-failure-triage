@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.storage.StoreDriverTest" tests="1" failures="0" errors="1" skipped="0" time="0.032">
+  <testcase classname="example.storage.StoreDriverTest" name="opensBatchStore" time="0.032">
+    <error type="java.lang.NoClassDefFoundError" message="example/storage/BatchDriver">java.lang.NoClassDefFoundError: example/storage/BatchDriver
+    at example.storage.StoreDriverTest.opensBatchStore(StoreDriverTest.java:34)</error>
+  </testcase>
+</testsuite>

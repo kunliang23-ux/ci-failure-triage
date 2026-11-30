@@ -1,0 +1,4 @@
+[INFO] Scanning for projects...
+[ERROR] Failed to execute goal on project fixture: Could not resolve dependencies for project example:fixture:jar:1.0
+[ERROR] dependency: example:sample-library:jar:1.0 (test)
+[ERROR]     Cannot access fixture repository in offline mode and the artifact has not been downloaded before

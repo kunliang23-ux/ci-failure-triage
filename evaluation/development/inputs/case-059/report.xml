@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.CartTest" tests="1" failures="1" errors="0" skipped="0" time="0.009">
+  <testcase classname="example.CartTest" name="appliesCredit" time="0.009">
+    <failure type="org.opentest4j.AssertionFailedError" message="payable after credit ==&gt; expected: &lt;25&gt; but was: &lt;30&gt;">org.opentest4j.AssertionFailedError: payable after credit ==&gt; expected: &lt;25&gt; but was: &lt;30&gt;
+    at example.CartTest.appliesCredit(CartTest.java:54)</failure>
+  </testcase>
+</testsuite>

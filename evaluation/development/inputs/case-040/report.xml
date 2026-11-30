@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.async.ReadinessPollingTest" tests="1" failures="0" errors="1" skipped="0" time="2.002">
+  <testcase classname="example.async.ReadinessPollingTest" name="waitsForCursor" time="2.002">
+    <error type="org.awaitility.core.ConditionTimeoutException" message="Condition with alias 'backfill cursor reaches 20' didn't complete within 2 seconds">org.awaitility.core.ConditionTimeoutException: Condition with alias 'backfill cursor reaches 20' didn't complete within 2 seconds
+    at example.async.ReadinessPollingTest.waitsForCursor(ReadinessPollingTest.java:44)</error>
+  </testcase>
+</testsuite>

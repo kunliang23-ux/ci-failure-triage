@@ -1,0 +1,4 @@
+[INFO] Reading the effective dependency metadata
+[ERROR] Failed to collect dependencies at example:plot-export:jar:1.8 -> example:canvas-core:jar:1.8
+[ERROR] Failed to read artifact descriptor for example:canvas-core:jar:1.8
+[ERROR]   Could not transfer artifact example:canvas-core:pom:1.8 from/to example-releases (https://packages.example.invalid/releases): status code: 404

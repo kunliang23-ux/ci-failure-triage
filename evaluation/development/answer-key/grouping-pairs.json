@@ -1,0 +1,92 @@
+[
+    {
+        "id":  "pair-002",
+        "same_group":  true,
+        "reason":  "Both failures report the same exception message and 50 ms budget. Presentation and stack position differ.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  5,
+                              "quote":  "[ERROR] example.InventoryTest.waitsForInventory -- Time elapsed: 0.050 s \u003c\u003c\u003c ERROR!\njava.util.concurrent.TimeoutException: waitsForInventory() timed out after 50 milliseconds\n    at example.InventoryTest.waitsForInventory(InventoryTest.java:31)"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  2,
+                               "end_line":  4,
+                               "quote":  "[ERROR] example.InventoryTest.waitsForInventory -- Time elapsed: 0.052 s \u003c\u003c\u003c ERROR!\n[ERROR]   java.util.concurrent.TimeoutException: waitsForInventory() timed out after 50 milliseconds\n    at example.InventoryTest.waitsForInventory(InventoryTest.java:46)"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-004",
+        "same_group":  false,
+        "reason":  "The missing coordinate changes from 1.0 to 1.1. The version is part of the diagnostic identity.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  5,
+                              "quote":  "[ERROR] Failed to execute goal on project fixture: Could not resolve dependencies for project example:fixture:jar:1.0\n[ERROR] dependency: example:sample-library:jar:1.0 (test)\n[ERROR]     Could not find artifact example:sample-library:jar:1.0 in fixture repository"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  3,
+                               "end_line":  5,
+                               "quote":  "[ERROR] Failed to execute goal on project fixture: Could not resolve dependencies for project example:fixture:jar:1.0\n[ERROR] dependency: example:sample-library:jar:1.1 (test)\n[ERROR]     Could not find artifact example:sample-library:jar:1.1 in fixture repository"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-009",
+        "same_group":  false,
+        "reason":  "The location matches and the unresolved symbols differ. MissingType and PreviewType require separate diagnostics.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  4,
+                              "end_line":  6,
+                              "quote":  "[ERROR] src/main/java/example/Checkout.java:[12,9] cannot find symbol\n[ERROR]   symbol:   class MissingType\n[ERROR]   location: class example.Checkout"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  4,
+                               "end_line":  6,
+                               "quote":  "[ERROR] src/main/java/example/Checkout.java:[12,9] cannot find symbol\n[ERROR]   symbol:   class PreviewType\n[ERROR]   location: class example.Checkout"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-013",
+        "same_group":  true,
+        "reason":  "The exception type and compared values match. The severity prefix, elapsed time, and stack frame differ.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  5,
+                              "quote":  "[ERROR] example.CartTest.calculatesTotal -- Time elapsed: 0.010 s \u003c\u003c\u003c FAILURE!\norg.opentest4j.AssertionFailedError: expected: \u003c42\u003e but was: \u003c41\u003e\n    at example.CartTest.calculatesTotal(CartTest.java:24)"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  2,
+                               "end_line":  4,
+                               "quote":  "[ERROR] example.CartTest.calculatesTotal -- Time elapsed: 0.013 s \u003c\u003c\u003c FAILURE!\n[ERROR]   org.opentest4j.AssertionFailedError: expected: \u003c42\u003e but was: \u003c41\u003e\n    at example.CartTest.calculatesTotal(CartTest.java:37)"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-014",
+        "same_group":  false,
+        "reason":  "The repeated wording is a generic failure notice. UNKNOWN diagnostics stay separate when no specific signature is available.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  2,
+                              "quote":  "[ERROR] A fixture step ended unexpectedly"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  2,
+                               "end_line":  2,
+                               "quote":  "[ERROR] A fixture step ended unexpectedly"
+                           },
+        "review_status":  "reviewed"
+    }
+]

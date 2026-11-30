@@ -1,0 +1,4 @@
+[INFO] Dispatch journal replay started
+[ERROR] example.events.DispatchJournalTest.recordsReplay -- Time elapsed: 0.017 s <<< FAILURE!
+java.lang.AssertionError: event list did not match the replay contract
+[collector] Detailed event list unavailable after output limit

@@ -1,0 +1,422 @@
+[
+    {
+        "id":  "case-002",
+        "template_id":  "template-019",
+        "execution_group":  "execution-055",
+        "bug_family":  "resource-port-collision",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The exception type identifies a local bind failure and the reason and address are missing.",
+        "acceptable_next_steps":  [
+                                      "Collect the exception message, bind address, and port allocation state at the failure."
+                                  ],
+        "missing_information":  [
+                                    "The address and port used.",
+                                    "The reason returned by the bind call."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-003",
+        "template_id":  "template-014",
+        "execution_group":  "execution-040",
+        "bug_family":  "module-visibility",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated library module does not export the package named by the client import.",
+        "acceptable_next_steps":  [
+                                      "Inspect the engine\u0027s module-info.java export list and the client\u0027s module descriptor.",
+                                      "Check whether the client should import a supported exported interface."
+                                  ],
+        "expected_observation":  "javac rejects VectorView\u0027s import of example.math.spi. The engine module does not export that package to the client.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  4,
+                              "quote":  "[ERROR] src/main/java/example/math/client/VectorView.java:[5,20] package example.math.spi is not visible\n  (package example.math.spi is declared in module example.math.engine, which does not export it to module example.math.client)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-004",
+        "template_id":  "template-022",
+        "execution_group":  "execution-063",
+        "bug_family":  "test-scope-provider-absent",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The provider is encountered and its constructor requires a separately missing codec class.",
+        "acceptable_next_steps":  [
+                                      "Check which test-runtime artifact provides FrameCodec.",
+                                      "Inspect StreamingWriter\u0027s transitive runtime dependencies and how they are packaged."
+                                  ],
+        "expected_observation":  "ServiceLoader fails while instantiating StreamingWriter because its constructor cannot load FrameCodec.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  7,
+                              "quote":  "[ERROR] example.export.WriterDiscoveryTest.loadsStreamingWriter -- Time elapsed: 0.011 s \u003c\u003c\u003c ERROR!\njava.util.ServiceConfigurationError: example.spi.Writer: Provider example.adapters.StreamingWriter could not be instantiated\n    at java.base/java.util.ServiceLoader.fail(ServiceLoader.java:586)\nCaused by: java.lang.NoClassDefFoundError: example/codec/FrameCodec\n    at example.adapters.StreamingWriter.\u003cinit\u003e(StreamingWriter.java:22)\nCaused by: java.lang.ClassNotFoundException: example.codec.FrameCodec"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-011",
+        "template_id":  "template-012",
+        "execution_group":  "execution-035",
+        "bug_family":  "latch-wait-expired",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "A sibling scenario misses the drain completion signal before a separate test deadline.",
+        "acceptable_next_steps":  [
+                                      "Inspect which worker transitions emit the drain completion signal.",
+                                      "Log the pending record count and signal timing at the deadline."
+                                  ],
+        "expected_observation":  "The drain test reports no completion signal within its 120 millisecond budget.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  3,
+                              "quote":  "[test] Batch signal expected after worker drain\njava.util.concurrent.TimeoutException: drain completion signal absent after 120 milliseconds\n    at example.queue.DrainLatchTest.waitsForDrain(DrainLatchTest.java:62)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-012",
+        "template_id":  "template-005",
+        "execution_group":  "execution-016",
+        "bug_family":  "event-sequence-contract",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "A named test reports an assertion and the collector omitted the useful sequence.",
+        "acceptable_next_steps":  [
+                                      "Collect the journal and the full expected-versus-actual event sequence for the failing replay."
+                                  ],
+        "missing_information":  [
+                                    "The emitted and expected event order.",
+                                    "Whether the journal contained an ACK event."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-020",
+        "template_id":  "template-014",
+        "execution_group":  "execution-041",
+        "bug_family":  "module-visibility",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "This compiler rejection comes from a missing module readability edge in the synthetic scheduler client.",
+        "acceptable_next_steps":  [
+                                      "Inspect the scheduler\u0027s requires declarations and the clock module\u0027s presence on the module path.",
+                                      "Reproduce the failing import with the same module descriptors."
+                                  ],
+        "expected_observation":  "TaskGraph imports a package in example.clock and the scheduler module does not read that module.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  5,
+                              "quote":  "src/main/java/example/schedule/TaskGraph.java:9: error: package example.clock.api is not visible\nimport example.clock.api.TickSource;\n                        ^\n  (package example.clock.api is declared in module example.clock, but module example.scheduler does not read it)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-021",
+        "template_id":  "template-014",
+        "execution_group":  "execution-040",
+        "bug_family":  "module-visibility",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated library module does not export the package named by the client import.",
+        "acceptable_next_steps":  [
+                                      "Inspect the engine\u0027s module-info.java export list and the client\u0027s module descriptor.",
+                                      "Check whether the client should import a supported exported interface."
+                                  ],
+        "expected_observation":  "javac rejects VectorView\u0027s import of example.math.spi. The engine module does not export that package to the client.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  4,
+                              "quote":  "[ERROR] src/main/java/example/math/client/VectorView.java:[5,20] package example.math.spi is not visible\n  (package example.math.spi is declared in module example.math.engine, which does not export it to module example.math.client)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-047",
+        "template_id":  "template-012",
+        "execution_group":  "execution-034",
+        "bug_family":  "latch-wait-expired",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated acknowledgement leaves the test waiting past its JUnit timeout.",
+        "acceptable_next_steps":  [
+                                      "Inspect the callbacks that can count down the acknowledgement latch.",
+                                      "Collect the worker stack or event trace at the timeout to see whether acknowledgement was reached."
+                                  ],
+        "expected_observation":  "The test times out after 80 milliseconds with an acknowledgement latch await in its stack.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  5,
+                              "quote":  "[test] Waiting for the acknowledgement latch after submitting one record\n[ERROR] example.queue.AckLatchTest.acknowledgesOneRecord -- Time elapsed: 0.085 s \u003c\u003c\u003c ERROR!\norg.junit.runners.model.TestTimedOutException: test timed out after 80 milliseconds\n    at java.base/java.util.concurrent.CountDownLatch.await(CountDownLatch.java:230)\n    at example.queue.AckLatchTest.acknowledgesOneRecord(AckLatchTest.java:39)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-048",
+        "template_id":  "template-005",
+        "execution_group":  "execution-015",
+        "bug_family":  "event-sequence-contract",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated journal either records an acknowledgement out of order or omits it, as shown by the asserted sequence.",
+        "acceptable_next_steps":  [
+                                      "Trace the acknowledgement callback and completion signal in the single-test replay.",
+                                      "Check the journal capture boundary and whether close is scheduled before acknowledgement."
+                                  ],
+        "expected_observation":  "The dispatch journal should contain [OPEN, ACK, CLOSE] and reports [OPEN, CLOSE].",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  5,
+                              "quote":  "[ERROR] example.events.DispatchJournalTest.waitsForAckBeforeClose -- Time elapsed: 0.014 s \u003c\u003c\u003c FAILURE!\norg.opentest4j.AssertionFailedError: recorded events ==\u003e expected: \u003c[OPEN, ACK, CLOSE]\u003e but was: \u003c[OPEN, CLOSE]\u003e\n    at example.events.DispatchJournalTest.waitsForAckBeforeClose(DispatchJournalTest.java:72)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-052",
+        "template_id":  "template-022",
+        "execution_group":  "execution-062",
+        "bug_family":  "test-scope-provider-absent",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The registry points to a provider class that the fixture test runtime cannot load.",
+        "acceptable_next_steps":  [
+                                      "Check that the test-runtime dependencies contain the provider class.",
+                                      "Compare the service registration name with the packaged provider class and module path."
+                                  ],
+        "expected_observation":  "ServiceLoader cannot find the registered BufferedWriter provider for example.spi.Writer.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  5,
+                              "quote":  "[ERROR] example.export.WriterDiscoveryTest.loadsConfiguredWriter -- Time elapsed: 0.006 s \u003c\u003c\u003c ERROR!\njava.util.ServiceConfigurationError: example.spi.Writer: Provider example.adapters.BufferedWriter not found\n    at java.base/java.util.ServiceLoader.fail(ServiceLoader.java:593)\n    at example.export.WriterDiscoveryTest.loadsConfiguredWriter(WriterDiscoveryTest.java:57)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-056",
+        "template_id":  "template-022",
+        "execution_group":  "execution-062",
+        "bug_family":  "test-scope-provider-absent",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The registry points to a provider class that the fixture test runtime cannot load.",
+        "acceptable_next_steps":  [
+                                      "Check that the test-runtime dependencies contain the provider class.",
+                                      "Compare the service registration name with the packaged provider class and module path."
+                                  ],
+        "expected_observation":  "ServiceLoader cannot find the registered BufferedWriter provider for example.spi.Writer.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  5,
+                              "quote":  "[ERROR] example.export.WriterDiscoveryTest.loadsConfiguredWriter -- Time elapsed: 0.012 s \u003c\u003c\u003c ERROR!\njava.util.ServiceConfigurationError: example.spi.Writer: Provider example.adapters.BufferedWriter not found\n    at java.base/java.util.ServiceLoader.fail(ServiceLoader.java:593)\n    at example.export.WriterDiscoveryTest.loadsConfiguredWriter(WriterDiscoveryTest.java:64)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-057",
+        "template_id":  "template-019",
+        "execution_group":  "execution-054",
+        "bug_family":  "resource-port-collision",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The synthetic listener attempts to bind an address already assigned to another socket. The taxonomy has no bind-error category.",
+        "acceptable_next_steps":  [
+                                      "Identify which fixture or process owns port 9011 when the bind occurs.",
+                                      "Check whether parallel tests reuse fixed ports or leave listeners running after teardown."
+                                  ],
+        "expected_observation":  "The test fails during bind to the loopback address on port 9011 because the address is already in use.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  5,
+                              "quote":  "[test] Binding fixture listener to 127.0.0.1:9011\n[ERROR] example.preview.ListenerLifecycleTest.startsEventListener -- Time elapsed: 0.004 s \u003c\u003c\u003c ERROR!\njava.net.BindException: Address already in use\n    at java.base/sun.nio.ch.Net.bind0(Native Method)\n    at example.preview.ListenerLifecycleTest.startsEventListener(ListenerLifecycleTest.java:56)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-060",
+        "template_id":  "template-019",
+        "execution_group":  "execution-056",
+        "bug_family":  "resource-port-collision",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The non-Java fixture process reports a bind conflict. The taxonomy has no socket-bind category.",
+        "acceptable_next_steps":  [
+                                      "Check for another listener on port 9012 before launching the fixture.",
+                                      "Inspect the fixture startup and teardown order for stale listeners."
+                                  ],
+        "expected_observation":  "The fixture runtime aborts startup when it cannot bind loopback port 9012 because the address is in use.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  3,
+                              "quote":  "[fixture-runtime] Opening status listener\nlisten tcp 127.0.0.1:9012: bind: address already in use\n[fixture-runtime] Startup aborted before status checks"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-063",
+        "template_id":  "template-019",
+        "execution_group":  "execution-053",
+        "bug_family":  "resource-port-collision",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The synthetic listener attempts to bind an address already assigned to another socket. The taxonomy has no bind-error category.",
+        "acceptable_next_steps":  [
+                                      "Identify which fixture or process owns port 9010 when the bind occurs.",
+                                      "Check whether parallel tests reuse fixed ports or leave listeners running after teardown."
+                                  ],
+        "expected_observation":  "The test fails during bind to the loopback address on port 9010 because the address is already in use.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  5,
+                              "quote":  "[test] Binding fixture listener to 127.0.0.1:9010\n[ERROR] example.preview.ListenerLifecycleTest.startsPreviewListener -- Time elapsed: 0.004 s \u003c\u003c\u003c ERROR!\njava.net.BindException: Address already in use\n    at java.base/sun.nio.ch.Net.bind0(Native Method)\n    at example.preview.ListenerLifecycleTest.startsPreviewListener(ListenerLifecycleTest.java:40)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-068",
+        "template_id":  "template-012",
+        "execution_group":  "execution-034",
+        "bug_family":  "latch-wait-expired",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated acknowledgement leaves the test waiting past its JUnit timeout.",
+        "acceptable_next_steps":  [
+                                      "Inspect the callbacks that can count down the acknowledgement latch.",
+                                      "Collect the worker stack or event trace at the timeout to see whether acknowledgement was reached."
+                                  ],
+        "expected_observation":  "The test times out after 80 milliseconds with an acknowledgement latch await in its stack.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  5,
+                              "quote":  "[test] Waiting for the acknowledgement latch after submitting one record\n[ERROR] example.queue.AckLatchTest.acknowledgesOneRecord -- Time elapsed: 0.081 s \u003c\u003c\u003c ERROR!\norg.junit.runners.model.TestTimedOutException: test timed out after 80 milliseconds\n    at java.base/java.util.concurrent.CountDownLatch.await(CountDownLatch.java:230)\n    at example.queue.AckLatchTest.acknowledgesOneRecord(AckLatchTest.java:26)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-072",
+        "template_id":  "template-005",
+        "execution_group":  "execution-014",
+        "bug_family":  "event-sequence-contract",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated journal either records an acknowledgement out of order or omits it, as shown by the asserted sequence.",
+        "acceptable_next_steps":  [
+                                      "Trace the acknowledgement callback and completion signal in the single-test replay.",
+                                      "Check the journal capture boundary and whether close is scheduled before acknowledgement."
+                                  ],
+        "expected_observation":  "The dispatch journal should contain [OPEN, ACK, CLOSE] and reports [OPEN, CLOSE, ACK].",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  5,
+                              "quote":  "[ERROR] example.events.DispatchJournalTest.dispatchesCloseAfterAck -- Time elapsed: 0.014 s \u003c\u003c\u003c FAILURE!\norg.opentest4j.AssertionFailedError: recorded events ==\u003e expected: \u003c[OPEN, ACK, CLOSE]\u003e but was: \u003c[OPEN, CLOSE, ACK]\u003e\n    at example.events.DispatchJournalTest.dispatchesCloseAfterAck(DispatchJournalTest.java:72)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    }
+]

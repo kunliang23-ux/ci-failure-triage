@@ -1,0 +1,6 @@
+[test] Socket connected; waiting for the end-of-stream marker
+[test] Socket read timeout configured to 500 ms
+[ERROR] example.transport.FrameSocketTest.waitsForStreamMarker -- Time elapsed: 0.500 s <<< ERROR!
+java.net.SocketTimeoutException: Read timed out
+    at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:288)
+    at example.transport.FrameSocketTest.waitsForStreamMarker(FrameSocketTest.java:73)

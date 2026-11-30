@@ -1,0 +1,107 @@
+[
+  {
+    "id": "case-007",
+    "input_files": [
+      "case-007/build.log"
+    ]
+  },
+  {
+    "id": "case-009",
+    "input_files": [
+      "case-009/build.log",
+      "case-009/report.xml"
+    ]
+  },
+  {
+    "id": "case-017",
+    "input_files": [
+      "case-017/build.log"
+    ]
+  },
+  {
+    "id": "case-023",
+    "input_files": [
+      "case-023/build.log",
+      "case-023/report.xml"
+    ]
+  },
+  {
+    "id": "case-030",
+    "input_files": [
+      "case-030/build.log",
+      "case-030/report.xml"
+    ]
+  },
+  {
+    "id": "case-031",
+    "input_files": [
+      "case-031/build.log",
+      "case-031/report.xml"
+    ]
+  },
+  {
+    "id": "case-042",
+    "input_files": [
+      "case-042/build.log"
+    ]
+  },
+  {
+    "id": "case-044",
+    "input_files": [
+      "case-044/build.log"
+    ]
+  },
+  {
+    "id": "case-045",
+    "input_files": [
+      "case-045/build.log",
+      "case-045/report.xml"
+    ]
+  },
+  {
+    "id": "case-050",
+    "input_files": [
+      "case-050/build.log",
+      "case-050/report.xml"
+    ]
+  },
+  {
+    "id": "case-064",
+    "input_files": [
+      "case-064/build.log",
+      "case-064/report.xml"
+    ]
+  },
+  {
+    "id": "case-066",
+    "input_files": [
+      "case-066/build.log"
+    ]
+  },
+  {
+    "id": "case-067",
+    "input_files": [
+      "case-067/build.log"
+    ]
+  },
+  {
+    "id": "case-069",
+    "input_files": [
+      "case-069/build.log",
+      "case-069/report.xml"
+    ]
+  },
+  {
+    "id": "case-071",
+    "input_files": [
+      "case-071/build.log"
+    ]
+  },
+  {
+    "id": "case-080",
+    "input_files": [
+      "case-080/build.log",
+      "case-080/report.xml"
+    ]
+  }
+]

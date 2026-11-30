@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.receipt.ReceiptFormattingTest" tests="1" failures="1" errors="0" skipped="0" time="0.018">
+  <testcase classname="example.receipt.ReceiptFormattingTest" name="preservesScale" time="0.018">
+    <failure type="org.opentest4j.AssertionFailedError" message="printed decimal ==&gt; expected: &lt;12.30&gt; but was: &lt;12.3&gt;">org.opentest4j.AssertionFailedError: printed decimal ==&gt; expected: &lt;12.30&gt; but was: &lt;12.3&gt;
+    at example.receipt.ReceiptFormattingTest.preservesScale(ReceiptFormattingTest.java:44)</failure>
+  </testcase>
+</testsuite>

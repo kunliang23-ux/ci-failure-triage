@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.async.ReadinessPollingTest" tests="1" failures="0" errors="1" skipped="0" time="2.002">
+  <testcase classname="example.async.ReadinessPollingTest" name="reportsCacheReady" time="2.002">
+    <error type="org.awaitility.core.ConditionTimeoutException" message="Condition with alias 'cache becomes ready' didn't complete within 2 seconds">org.awaitility.core.ConditionTimeoutException: Condition with alias 'cache becomes ready' didn't complete within 2 seconds
+    at example.async.ReadinessPollingTest.reportsCacheReady(ReadinessPollingTest.java:44)</error>
+  </testcase>
+</testsuite>

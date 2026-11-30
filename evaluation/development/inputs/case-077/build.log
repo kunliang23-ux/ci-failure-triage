@@ -1,0 +1,6 @@
+[INFO] Compiler release option: 11
+src/main/java/example/config/ExampleText.java:7: error: text blocks are not supported in -source 11
+    String sample = """
+                    ^
+  (use -source 15 or higher to enable text blocks)
+1 error

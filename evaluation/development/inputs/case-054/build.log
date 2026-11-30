@@ -1,0 +1,6 @@
+[INFO] Running example.CartTest
+[ERROR] example.CartTest.calculatesTotal -- Time elapsed: 0.013 s <<< FAILURE!
+[ERROR]   org.opentest4j.AssertionFailedError: expected: <42> but was: <41>
+    at example.CartTest.calculatesTotal(CartTest.java:37)
+
+[INFO] BUILD FAILURE

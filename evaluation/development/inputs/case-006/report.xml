@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.InventoryTest" tests="1" failures="0" errors="1" skipped="0" time="0.050">
+  <testcase classname="example.InventoryTest" name="waitsForInventory" time="0.050">
+    <error type="java.util.concurrent.TimeoutException" message="waitsForInventory() timed out after 50 milliseconds">java.util.concurrent.TimeoutException: waitsForInventory() timed out after 50 milliseconds
+    at example.InventoryTest.waitsForInventory(InventoryTest.java:31)</error>
+  </testcase>
+</testsuite>

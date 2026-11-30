@@ -1,0 +1,4 @@
+[test] Parsing fixtures/sample-batch.json
+[test] Input: {"items":[1,2
+com.fasterxml.jackson.core.JsonParseException: Unexpected end-of-input: expected close marker for Array
+    at example.document.RecordParsingTest.loadsBatch(RecordParsingTest.java:46)

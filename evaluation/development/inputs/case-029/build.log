@@ -1,0 +1,4 @@
+[test] Parsing fixtures/sample-record.json
+[test] Input: {"tier":"basic";"active":true}
+com.fasterxml.jackson.core.JsonParseException: Unexpected character (';' (code 59)): was expecting comma to separate Object entries
+    at example.document.RecordParsingTest.loadsRecord(RecordParsingTest.java:46)

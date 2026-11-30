@@ -1,0 +1,3 @@
+[test] Batch signal expected after worker drain
+java.util.concurrent.TimeoutException: drain completion signal absent after 120 milliseconds
+    at example.queue.DrainLatchTest.waitsForDrain(DrainLatchTest.java:62)

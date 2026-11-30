@@ -1,0 +1,4 @@
+> Task :receipt:test FAILED
+example.receipt.ReceiptEncodingTest > serializesUnitPrice FAILED
+    java.lang.AssertionError: printed receipt field differs
+    [console abbreviated test comparison]

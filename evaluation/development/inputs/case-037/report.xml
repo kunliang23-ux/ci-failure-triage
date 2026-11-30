@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.document.RecordParsingTest" tests="1" failures="0" errors="1" skipped="0" time="0.021">
+  <testcase classname="example.document.RecordParsingTest" name="loadsBatch" time="0.021">
+    <error type="com.fasterxml.jackson.core.JsonParseException" message="Unexpected end-of-input: expected close marker for Array">com.fasterxml.jackson.core.JsonParseException: Unexpected end-of-input: expected close marker for Array
+    at example.document.RecordParsingTest.loadsBatch(RecordParsingTest.java:46)</error>
+  </testcase>
+</testsuite>

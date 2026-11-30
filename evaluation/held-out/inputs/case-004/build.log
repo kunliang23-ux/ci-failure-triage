@@ -1,0 +1,7 @@
+[INFO] Looking up the streaming writer declared by the test service registry
+[ERROR] example.export.WriterDiscoveryTest.loadsStreamingWriter -- Time elapsed: 0.011 s <<< ERROR!
+java.util.ServiceConfigurationError: example.spi.Writer: Provider example.adapters.StreamingWriter could not be instantiated
+    at java.base/java.util.ServiceLoader.fail(ServiceLoader.java:586)
+Caused by: java.lang.NoClassDefFoundError: example/codec/FrameCodec
+    at example.adapters.StreamingWriter.<init>(StreamingWriter.java:22)
+Caused by: java.lang.ClassNotFoundException: example.codec.FrameCodec

@@ -1,0 +1,3 @@
+[INFO] Running example.CartTest
+[ERROR] example.CartTest.calculatesTotal -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError:

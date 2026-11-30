@@ -1,0 +1,6 @@
+[DEBUG] javac options: -proc:none
+[INFO] Expected generated source: target/generated-sources/annotations/example/GeneratedKey.java
+[INFO] Generated source check: file absent
+[ERROR] src/main/java/example/KeyMapper.java:[18,11] cannot find symbol
+[ERROR]   symbol:   class GeneratedKey
+[ERROR]   location: class example.KeyMapper

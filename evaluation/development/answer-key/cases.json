@@ -1,0 +1,1185 @@
+[
+    {
+        "id":  "case-001",
+        "template_id":  "template-016",
+        "execution_group":  "execution-044",
+        "bug_family":  "overload-arity-change",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated client calls an indexing API whose argument list differs from the available declaration.",
+        "acceptable_next_steps":  [
+                                      "Compare the call site and currently compiled declaration of openSegment.",
+                                      "Check the API revision and update the call or selected dependency to match the intended signature."
+                                  ],
+        "expected_observation":  "SegmentIndex.java calls openSegment with java.lang.String. The visible declaration requires java.lang.String,int.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  5,
+                              "quote":  "[ERROR] src/main/java/example/index/SegmentIndex.java:[41,18] method openSegment in class example.index.Registry cannot be applied to given types;\n[ERROR]   required: java.lang.String,int\n[ERROR]   found:    java.lang.String\n[ERROR]   reason: actual and formal argument lists differ in length"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-005",
+        "template_id":  "template-002",
+        "execution_group":  "execution-007",
+        "bug_family":  "cart-total-mismatch",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The exception type survives this simulated truncation and identifies an assertion failure.",
+        "acceptable_next_steps":  [
+                                      "Retrieve the complete Surefire report for calculatesTotal.",
+                                      "Check the assertion call and its input values on the tested revision."
+                                  ],
+        "missing_information":  [
+                                    "The assertion message and expected and actual values.",
+                                    "The assertion location and cart inputs."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-006",
+        "template_id":  "template-010",
+        "execution_group":  "execution-029",
+        "bug_family":  "inventory-await-budget",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "existing_fixture",
+                           "source_fixture":  "src/test/resources/fixtures/logs/timeout.log"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The existing sanitized fixture reports expiration of the named inventory test\u0027s wait.",
+        "acceptable_next_steps":  [
+                                      "Measure when the inventory task signals completion relative to the 50 ms test budget.",
+                                      "Inspect the task state and synchronization at the point where the wait expires."
+                                  ],
+        "expected_observation":  "InventoryTest.waitsForInventory reports a timeout after 50 milliseconds.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  5,
+                              "quote":  "[ERROR] example.InventoryTest.waitsForInventory -- Time elapsed: 0.050 s \u003c\u003c\u003c ERROR!\njava.util.concurrent.TimeoutException: waitsForInventory() timed out after 50 milliseconds\n    at example.InventoryTest.waitsForInventory(InventoryTest.java:31)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-008",
+        "template_id":  "template-018",
+        "execution_group":  "execution-050",
+        "bug_family":  "polling-deadline",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated polling predicate remains unsatisfied until the timeout. The cache readiness check stays false.",
+        "acceptable_next_steps":  [
+                                      "Capture the producer\u0027s updates alongside the poll timestamps.",
+                                      "Check why the observed state remained short of the condition\u0027s target."
+                                  ],
+        "expected_observation":  "The condition \u0027cache becomes ready\u0027 failed to become true within two seconds. The last poll reported ready=false.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  4,
+                              "quote":  "[test] Polling fixture state every 100 ms\n[test] Final observation before expiry: ready=false\norg.awaitility.core.ConditionTimeoutException: Condition with alias \u0027cache becomes ready\u0027 didn\u0027t complete within 2 seconds\n    at example.async.ReadinessPollingTest.reportsCacheReady(ReadinessPollingTest.java:44)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-010",
+        "template_id":  "template-016",
+        "execution_group":  "execution-045",
+        "bug_family":  "overload-arity-change",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated client calls an indexing API whose argument list differs from the available declaration.",
+        "acceptable_next_steps":  [
+                                      "Compare the call site and currently compiled declaration of register.",
+                                      "Check the API revision and update the call or selected dependency to match the intended signature."
+                                  ],
+        "expected_observation":  "RecordIndexer.java calls register with java.lang.String,boolean. The visible declaration requires java.lang.String.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  5,
+                              "quote":  "[ERROR] src/main/java/example/index/RecordIndexer.java:[52,18] method register in class example.index.Registry cannot be applied to given types;\n[ERROR]   required: java.lang.String\n[ERROR]   found:    java.lang.String,boolean\n[ERROR]   reason: actual and formal argument lists differ in length"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-013",
+        "template_id":  "template-018",
+        "execution_group":  "execution-052",
+        "bug_family":  "polling-deadline",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "A timeout is recorded, and the abbreviated log leaves the predicate and observed state unknown.",
+        "acceptable_next_steps":  [
+                                      "Retrieve the polling predicate and its last sampled values."
+                                  ],
+        "missing_information":  [
+                                    "The condition being polled.",
+                                    "The final observed state and producer activity."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-014",
+        "template_id":  "template-008",
+        "execution_group":  "execution-024",
+        "bug_family":  "header-canonicalization",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The test compares the spelling of the projected header name and the emitted form differs.",
+        "acceptable_next_steps":  [
+                                      "Capture the header name before projection and after the normalization function.",
+                                      "Compare the test expectation against the header naming contract."
+                                  ],
+        "expected_observation":  "The projected header x_payload_mode is lowercase and uses underscores where the expected name X-Payload-Mode has hyphens.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  3,
+                              "quote":  "[verify] Serializing a single configured header\njava.lang.AssertionError: projected header name ==\u003e expected: \u003cX-Payload-Mode\u003e but was: \u003cx_payload_mode\u003e\n    at example.protocol.HeaderProjectionTest.preservesSeparator(HeaderProjectionTest.java:29)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-015",
+        "template_id":  "template-011",
+        "execution_group":  "execution-033",
+        "bug_family":  "java-language-level",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The compiler goal failed in the simulated language-level family and the abbreviated record omits its diagnostic.",
+        "acceptable_next_steps":  [
+                                      "Retrieve the complete compile step and record the actual JDK and compiler options."
+                                  ],
+        "missing_information":  [
+                                    "The first compiler diagnostic.",
+                                    "The effective source or release option and selected JDK."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-016",
+        "template_id":  "template-021",
+        "execution_group":  "execution-060",
+        "bug_family":  "socket-read-deadline",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated socket connects and the requested data does not arrive before the read deadline.",
+        "acceptable_next_steps":  [
+                                      "Capture when the fixture peer accepts the connection and sends the requested bytes.",
+                                      "Compare the peer\u0027s write and flush events with the client-side read deadline."
+                                  ],
+        "expected_observation":  "The socket connected and timed out reading the end-of-stream marker with a configured 500 ms read budget.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  6,
+                              "quote":  "[test] Socket connected; waiting for the end-of-stream marker\n[test] Socket read timeout configured to 500 ms\n[ERROR] example.transport.FrameSocketTest.waitsForStreamMarker -- Time elapsed: 0.500 s \u003c\u003c\u003c ERROR!\njava.net.SocketTimeoutException: Read timed out\n    at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:288)\n    at example.transport.FrameSocketTest.waitsForStreamMarker(FrameSocketTest.java:73)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-018",
+        "template_id":  "template-021",
+        "execution_group":  "execution-061",
+        "bug_family":  "socket-read-deadline",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "Only the exception type remains after truncation. The operation that timed out is unavailable.",
+        "acceptable_next_steps":  [
+                                      "Retrieve the exception message and stack, along with configured connect and read budgets."
+                                  ],
+        "missing_information":  [
+                                    "Whether the timeout occurred while connecting or reading.",
+                                    "The configured deadline and fixture endpoint phase."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-019",
+        "template_id":  "template-016",
+        "execution_group":  "execution-046",
+        "bug_family":  "overload-arity-change",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The saved javac diagnostic ends before the available method signature.",
+        "acceptable_next_steps":  [
+                                      "Re-run the compile with complete javac diagnostics and compare the seek call with the overloads in scope."
+                                  ],
+        "missing_information":  [
+                                    "The required and supplied parameter types.",
+                                    "The compiler\u0027s overload rejection reason."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-022",
+        "template_id":  "template-023",
+        "execution_group":  "execution-064",
+        "bug_family":  "transitive-descriptor-unavailable",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The selected JAR\u0027s descriptor references an unavailable parent POM.",
+        "acceptable_next_steps":  [
+                                      "Inspect the dependency descriptor\u0027s parent coordinate.",
+                                      "Check that the parent POM is present in a repository accessible to this build."
+                                  ],
+        "expected_observation":  "Maven cannot read the grid-io 2.0 descriptor because the referenced io-parent POM 7.2 is unavailable.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  4,
+                              "quote":  "[ERROR] Failed to read artifact descriptor for example:grid-io:jar:2.0\n[ERROR]   Non-resolvable parent POM for example:grid-io:2.0\n[ERROR]   Could not find artifact example:io-parent:pom:7.2 in example-releases"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-024",
+        "template_id":  "template-003",
+        "execution_group":  "execution-008",
+        "bug_family":  "checksum-blocked-resolution",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The resolver\u0027s checksum policy rejects the downloaded artifact in the simulated repository.",
+        "acceptable_next_steps":  [
+                                      "Compare the resolver output with the publisher\u0027s artifact and checksum metadata.",
+                                      "Check whether the configured mirror or local cache contains a partial or outdated copy."
+                                  ],
+        "expected_observation":  "The transfer of tiles-api 2.6.1 fails checksum validation because the downloaded digest differs.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  3,
+                              "quote":  "[ERROR] Could not transfer artifact example:tiles-api:jar:2.6.1 from/to mirror-fixture\n[ERROR]   Checksum validation failed, expected 9f6d53c43bc39081c8cbe5d09abf0a407a631c31 but is 3d691a3ac333fa211e4c2ef54fd30b1fbe707f36"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-025",
+        "template_id":  "template-025",
+        "execution_group":  "execution-070",
+        "bug_family":  "worker-terminated",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The synthetic JVM reports heap exhaustion before the worker exits. The taxonomy has no resource-exhaustion category.",
+        "acceptable_next_steps":  [
+                                      "Collect worker heap diagnostics and the configured heap limit.",
+                                      "Use the stack and input size to inspect allocations in InMemoryIndex.append."
+                                  ],
+        "expected_observation":  "The forked worker reported Java heap exhaustion in InMemoryIndex.append before Surefire recorded termination.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  4,
+                              "quote":  "Exception in thread \"main\" java.lang.OutOfMemoryError: Java heap space\n    at example.index.InMemoryIndex.append(InMemoryIndex.java:74)\n[ERROR] The forked VM terminated without properly saying goodbye. VM crash or System.exit called?"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-026",
+        "template_id":  "template-024",
+        "execution_group":  "execution-067",
+        "bug_family":  "window-boundary-selection",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated interval selection differs at its upper boundary.",
+        "acceptable_next_steps":  [
+                                      "Reproduce with one event exactly on each boundary.",
+                                      "Inspect the range predicate\u0027s inclusive and exclusive comparisons."
+                                  ],
+        "expected_observation":  "The fixture reports the upper edge event omitted. The event-count assertion expected 3 and returned 2.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  4,
+                              "quote":  "[test] Window 10:00:00Z to 10:05:00Z with inclusive end 10:05:00Z\n[test] Boundary event at 10:05:00Z: upper edge event omitted\norg.opentest4j.AssertionFailedError: selected event count ==\u003e expected: \u003c3\u003e but was: \u003c2\u003e\n    at example.schedule.WindowSelectionTest.includesUpperBoundary(WindowSelectionTest.java:63)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-027",
+        "template_id":  "template-011",
+        "execution_group":  "execution-031",
+        "bug_family":  "java-language-level",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The synthetic compiler invocation uses a release greater than that supported by the selected toolchain.",
+        "acceptable_next_steps":  [
+                                      "Compare the effective compiler release option with the JDK used by Maven.",
+                                      "Check the build toolchain selection against the project\u0027s declared target."
+                                  ],
+        "expected_observation":  "javac 17.0.10 rejects the requested release 21.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  3,
+                              "quote":  "[INFO] Compiler: javac 17.0.10\n[INFO] Compiler arguments: --release 21\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile on project sample: Fatal error compiling: error: release version 21 not supported"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-028",
+        "template_id":  "template-002",
+        "execution_group":  "execution-005",
+        "bug_family":  "cart-total-mismatch",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "existing_fixture",
+                           "source_fixture":  "src/test/resources/fixtures/logs/assertion.log"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The existing sanitized fixture reports the mismatch 42 versus 41. It omits how either value was derived.",
+        "acceptable_next_steps":  [
+                                      "Recalculate the expected total from the test\u0027s item and discount fixtures.",
+                                      "Run calculatesTotal alone and compare the intermediate line totals with the assertion inputs."
+                                  ],
+        "missing_information":  [
+                                    "The cart inputs and intermediate calculations behind the values 42 and 41.",
+                                    "The rule or operation that produced the one-unit difference."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-029",
+        "template_id":  "template-017",
+        "execution_group":  "execution-047",
+        "bug_family":  "parse-data-error",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The named parser error locates invalid serialized input. The taxonomy has no parse-error category.",
+        "acceptable_next_steps":  [
+                                      "Inspect fixtures/sample-record.json at the token named by the parser.",
+                                      "Compare the original fixture bytes with the intended JSON before changing parsing code."
+                                  ],
+        "expected_observation":  "The JSON parser encountered a semicolon where it expected a comma between object entries.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  4,
+                              "quote":  "[test] Parsing fixtures/sample-record.json\n[test] Input: {\"tier\":\"basic\";\"active\":true}\ncom.fasterxml.jackson.core.JsonParseException: Unexpected character (\u0027;\u0027 (code 59)): was expecting comma to separate Object entries\n    at example.document.RecordParsingTest.loadsRecord(RecordParsingTest.java:46)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-032",
+        "template_id":  "template-003",
+        "execution_group":  "execution-010",
+        "bug_family":  "checksum-blocked-resolution",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The simulated transfer was rejected by the resolver and the useful cause was suppressed.",
+        "acceptable_next_steps":  [
+                                      "Retrieve the detailed transfer error and the relevant repository response before deciding how to recover."
+                                  ],
+        "missing_information":  [
+                                    "The transport or verification error for this coordinate.",
+                                    "The response from the repository."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-033",
+        "template_id":  "template-025",
+        "execution_group":  "execution-071",
+        "bug_family":  "worker-terminated",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The simulated worker termination is recorded without a signal source or JVM exception.",
+        "acceptable_next_steps":  [
+                                      "Check runner termination events, resource telemetry, and generated crash reports around the worker exit."
+                                  ],
+        "missing_information":  [
+                                    "The source of the termination.",
+                                    "Worker stdout, crash logs, or runner resource events."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-034",
+        "template_id":  "template-010",
+        "execution_group":  "execution-029",
+        "bug_family":  "inventory-await-budget",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated retry reaches the same named timeout and preserves the original reported duration.",
+        "acceptable_next_steps":  [
+                                      "Measure when the inventory task signals completion relative to the 50 ms test budget.",
+                                      "Inspect the task state and synchronization at the point where the wait expires."
+                                  ],
+        "expected_observation":  "The waitsForInventory retry timed out after 50 milliseconds.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  4,
+                              "quote":  "[INFO] Retry of example.InventoryTest\n[ERROR] example.InventoryTest.waitsForInventory -- Time elapsed: 0.052 s \u003c\u003c\u003c ERROR!\n[ERROR]   java.util.concurrent.TimeoutException: waitsForInventory() timed out after 50 milliseconds\n    at example.InventoryTest.waitsForInventory(InventoryTest.java:46)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-035",
+        "template_id":  "template-013",
+        "execution_group":  "execution-036",
+        "bug_family":  "missing-generated-type",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "existing_fixture",
+                           "source_fixture":  "src/test/resources/fixtures/logs/compilation.log"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The compiler\u0027s symbol diagnostic is the basis for the classification.",
+        "acceptable_next_steps":  [
+                                      "Check the import or definition of MissingType and whether it is available in the compile source roots.",
+                                      "Inspect code generation for the missing class if it is expected to be generated."
+                                  ],
+        "expected_observation":  "At Checkout.java line 12, javac cannot resolve the class MissingType referenced by Checkout.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  4,
+                              "end_line":  6,
+                              "quote":  "[ERROR] src/main/java/example/Checkout.java:[12,9] cannot find symbol\n[ERROR]   symbol:   class MissingType\n[ERROR]   location: class example.Checkout"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-036",
+        "template_id":  "template-015",
+        "execution_group":  "execution-042",
+        "bug_family":  "opaque-step-exit",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "existing_fixture",
+                           "source_fixture":  "src/test/resources/fixtures/logs/unknown.log"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The existing sanitized fixture reports a failed step without a recognizable diagnostic.",
+        "acceptable_next_steps":  [
+                                      "Collect the failing step\u0027s command and its complete output before selecting a category."
+                                  ],
+        "missing_information":  [
+                                    "The step that failed.",
+                                    "The first concrete error or exception."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-037",
+        "template_id":  "template-017",
+        "execution_group":  "execution-048",
+        "bug_family":  "parse-data-error",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The named parser error locates invalid serialized input. The taxonomy has no parse-error category.",
+        "acceptable_next_steps":  [
+                                      "Inspect fixtures/sample-batch.json at the token named by the parser.",
+                                      "Compare the original fixture bytes with the intended JSON before changing parsing code."
+                                  ],
+        "expected_observation":  "The JSON input ends before the parser finds the array\u0027s closing marker.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  4,
+                              "quote":  "[test] Parsing fixtures/sample-batch.json\n[test] Input: {\"items\":[1,2\ncom.fasterxml.jackson.core.JsonParseException: Unexpected end-of-input: expected close marker for Array\n    at example.document.RecordParsingTest.loadsBatch(RecordParsingTest.java:46)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-038",
+        "template_id":  "template-013",
+        "execution_group":  "execution-038",
+        "bug_family":  "missing-generated-type",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The synthetic build disables the fixture\u0027s annotation processor and the expected generated class is absent.",
+        "acceptable_next_steps":  [
+                                      "Inspect the annotation-processor settings on the compile invocation.",
+                                      "Check the generated-source task and whether its output is included before compiling KeyMapper."
+                                  ],
+        "expected_observation":  "Compilation cannot resolve GeneratedKey. The expected generated source is absent and javac runs with -proc:none.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  6,
+                              "quote":  "[DEBUG] javac options: -proc:none\n[INFO] Expected generated source: target/generated-sources/annotations/example/GeneratedKey.java\n[INFO] Generated source check: file absent\n[ERROR] src/main/java/example/KeyMapper.java:[18,11] cannot find symbol\n[ERROR]   symbol:   class GeneratedKey\n[ERROR]   location: class example.KeyMapper"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-039",
+        "template_id":  "template-010",
+        "execution_group":  "execution-030",
+        "bug_family":  "inventory-await-budget",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The fork watchdog fired while the inventory suite was running and omitted the active test or thread.",
+        "acceptable_next_steps":  [
+                                      "Collect the fork\u0027s thread dump and per-test report to locate the active wait."
+                                  ],
+        "missing_information":  [
+                                    "The test active when the fork expired.",
+                                    "The thread state and the wait that consumed the budget."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-040",
+        "template_id":  "template-018",
+        "execution_group":  "execution-051",
+        "bug_family":  "polling-deadline",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated polling predicate remains unsatisfied until the timeout. The cursor remains below the target of 20.",
+        "acceptable_next_steps":  [
+                                      "Capture the producer\u0027s updates alongside the poll timestamps.",
+                                      "Check why the observed state remained short of the condition\u0027s target."
+                                  ],
+        "expected_observation":  "The condition \u0027backfill cursor reaches 20\u0027 failed to become true within two seconds. The last poll reported cursor=18.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  4,
+                              "quote":  "[test] Polling fixture state every 100 ms\n[test] Final observation before expiry: cursor=18\norg.awaitility.core.ConditionTimeoutException: Condition with alias \u0027backfill cursor reaches 20\u0027 didn\u0027t complete within 2 seconds\n    at example.async.ReadinessPollingTest.waitsForCursor(ReadinessPollingTest.java:44)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-041",
+        "template_id":  "template-017",
+        "execution_group":  "execution-049",
+        "bug_family":  "parse-data-error",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The wrapper describes a decode failure without the input or original parser error.",
+        "acceptable_next_steps":  [
+                                      "Collect the original parser exception, file name, and failing input excerpt."
+                                  ],
+        "missing_information":  [
+                                    "The input record and its format.",
+                                    "The nested exception and parse position."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-043",
+        "template_id":  "template-025",
+        "execution_group":  "execution-072",
+        "bug_family":  "worker-terminated",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The collector shows a worker disconnect without an error or cancellation detail.",
+        "acceptable_next_steps":  [
+                                      "Retrieve runner and process lifecycle logs and check whether the worker wrote any partial artifacts."
+                                  ],
+        "missing_information":  [
+                                    "The reason for the worker disconnect.",
+                                    "The final process state or test diagnostic."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-046",
+        "template_id":  "template-023",
+        "execution_group":  "execution-065",
+        "bug_family":  "transitive-descriptor-unavailable",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "This transitive lookup fails when Maven requests the dependency\u0027s own POM.",
+        "acceptable_next_steps":  [
+                                      "Check the availability of canvas-core\u0027s POM alongside its JAR.",
+                                      "Use the dependency chain in the log to find the version that requested it."
+                                  ],
+        "expected_observation":  "Building plot-export\u0027s dependency graph fails when the repository returns 404 for the canvas-core 1.8 POM.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  4,
+                              "quote":  "[ERROR] Failed to collect dependencies at example:plot-export:jar:1.8 -\u003e example:canvas-core:jar:1.8\n[ERROR] Failed to read artifact descriptor for example:canvas-core:jar:1.8\n[ERROR]   Could not transfer artifact example:canvas-core:pom:1.8 from/to example-releases (https://packages.example.invalid/releases): status code: 404"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-049",
+        "template_id":  "template-001",
+        "execution_group":  "execution-003",
+        "bug_family":  "artifact-version-unavailable",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "This variant runs with offline dependency resolution and starts without the requested artifact in its cache.",
+        "acceptable_next_steps":  [
+                                      "Check whether the runner was launched in offline mode.",
+                                      "Compare the runner\u0027s Maven cache against the effective dependency list for this execution."
+                                  ],
+        "expected_observation":  "The build is offline and the cache lacks the selected sample-library 1.0 JAR.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  4,
+                              "quote":  "[ERROR] Failed to execute goal on project fixture: Could not resolve dependencies for project example:fixture:jar:1.0\n[ERROR] dependency: example:sample-library:jar:1.0 (test)\n[ERROR]     Cannot access fixture repository in offline mode and the artifact has not been downloaded before"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-051",
+        "template_id":  "template-001",
+        "execution_group":  "execution-004",
+        "bug_family":  "artifact-version-unavailable",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The capture ended at the dependency-resolution heading.",
+        "acceptable_next_steps":  [
+                                      "Recover the dependency coordinates and the repository response from the complete build log."
+                                  ],
+        "missing_information":  [
+                                    "The unavailable artifact and exact version.",
+                                    "The repository or cache error that caused the lookup to fail."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-053",
+        "template_id":  "template-008",
+        "execution_group":  "execution-023",
+        "bug_family":  "header-canonicalization",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The test compares the spelling of the projected header name and the emitted form differs.",
+        "acceptable_next_steps":  [
+                                      "Capture the header name before projection and after the normalization function.",
+                                      "Compare the test expectation against the header naming contract."
+                                  ],
+        "expected_observation":  "The projected header x-trace-mode uses the expected hyphens and changes the capitalization of X-Trace-Mode.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  3,
+                              "quote":  "[verify] Serializing a single configured header\njava.lang.AssertionError: projected header name ==\u003e expected: \u003cX-Trace-Mode\u003e but was: \u003cx-trace-mode\u003e\n    at example.protocol.HeaderProjectionTest.retainsDisplayCase(HeaderProjectionTest.java:29)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-054",
+        "template_id":  "template-002",
+        "execution_group":  "execution-005",
+        "bug_family":  "cart-total-mismatch",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "A second synthetic execution preserves the same assertion values without additional calculation evidence.",
+        "acceptable_next_steps":  [
+                                      "Recalculate the expected total from the test\u0027s item and discount fixtures.",
+                                      "Run calculatesTotal alone and compare the intermediate line totals with the assertion inputs."
+                                  ],
+        "missing_information":  [
+                                    "The cart inputs and intermediate calculations behind the values 42 and 41.",
+                                    "The rule or operation that produced the one-unit difference."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-055",
+        "template_id":  "template-003",
+        "execution_group":  "execution-009",
+        "bug_family":  "checksum-blocked-resolution",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The resolver\u0027s checksum policy rejects the downloaded artifact in the simulated repository.",
+        "acceptable_next_steps":  [
+                                      "Compare the resolver output with the publisher\u0027s artifact and checksum metadata.",
+                                      "Check whether the configured mirror or local cache contains a partial or outdated copy."
+                                  ],
+        "expected_observation":  "The transfer of image-schema 1.9.0 fails checksum validation because the expected checksum is unavailable.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  3,
+                              "quote":  "[ERROR] Could not transfer artifact example:image-schema:jar:1.9.0 from/to sandbox-cache\n[ERROR]   Checksum validation failed, no checksums available"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-058",
+        "template_id":  "template-024",
+        "execution_group":  "execution-069",
+        "bug_family":  "window-boundary-selection",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The report has a failing assertion with no recorded expected or selected events.",
+        "acceptable_next_steps":  [
+                                      "Capture the input event timestamps, query bounds, selected events, and expected selection."
+                                  ],
+        "missing_information":  [
+                                    "The window bounds and inclusion policy.",
+                                    "The expected and observed event sets."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-059",
+        "template_id":  "template-002",
+        "execution_group":  "execution-006",
+        "bug_family":  "cart-total-mismatch",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated payable calculation omits the credit in this cart scenario.",
+        "acceptable_next_steps":  [
+                                      "Inspect how appliesCredit supplies the credit to the payable calculation.",
+                                      "Compare the computed subtotal and credit application before formatting the final total."
+                                  ],
+        "expected_observation":  "A credit of 5 was in the fixture. The payable assertion expected 25 and observed the unchanged subtotal of 30.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  4,
+                              "quote":  "[INFO] Cart fixture: subtotal=30, credit=5, expected payable=25\n[ERROR] example.CartTest.appliesCredit -- Time elapsed: 0.009 s \u003c\u003c\u003c FAILURE!\norg.opentest4j.AssertionFailedError: payable after credit ==\u003e expected: \u003c25\u003e but was: \u003c30\u003e\n    at example.CartTest.appliesCredit(CartTest.java:54)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-061",
+        "template_id":  "template-015",
+        "execution_group":  "execution-042",
+        "bug_family":  "opaque-step-exit",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "A synthetic replay preserves the same generic diagnostic without any new evidence.",
+        "acceptable_next_steps":  [
+                                      "Retrieve the first failing subcommand and its stdout and stderr."
+                                  ],
+        "missing_information":  [
+                                    "The name of the failing command.",
+                                    "Its stderr before the summary."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-062",
+        "template_id":  "template-015",
+        "execution_group":  "execution-043",
+        "bug_family":  "opaque-step-exit",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "UNKNOWN",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The synthetic archive contains an exit status with no failing operation or error.",
+        "acceptable_next_steps":  [
+                                      "Collect the full verify-step log and any generated test reports."
+                                  ],
+        "missing_information":  [
+                                    "The operation that produced the nonzero exit.",
+                                    "Any compiler, dependency, or per-test diagnostic."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-065",
+        "template_id":  "template-021",
+        "execution_group":  "execution-059",
+        "bug_family":  "socket-read-deadline",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "TIMEOUT",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated socket connects and the requested data does not arrive before the read deadline.",
+        "acceptable_next_steps":  [
+                                      "Capture when the fixture peer accepts the connection and sends the requested bytes.",
+                                      "Compare the peer\u0027s write and flush events with the client-side read deadline."
+                                  ],
+        "expected_observation":  "The socket connected and timed out reading the response frame with a configured 200 ms read budget.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  6,
+                              "quote":  "[test] Socket connected; waiting for the response frame\n[test] Socket read timeout configured to 200 ms\n[ERROR] example.transport.FrameSocketTest.readsReplyFrame -- Time elapsed: 0.200 s \u003c\u003c\u003c ERROR!\njava.net.SocketTimeoutException: Read timed out\n    at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:288)\n    at example.transport.FrameSocketTest.readsReplyFrame(FrameSocketTest.java:73)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-070",
+        "template_id":  "template-023",
+        "execution_group":  "execution-066",
+        "bug_family":  "transitive-descriptor-unavailable",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The descriptor lookup stopped, and the recorded header leaves the reason unresolved.",
+        "acceptable_next_steps":  [
+                                      "Retrieve the resolver\u0027s complete causes and inspect the descriptor or any referenced POM it tried to load."
+                                  ],
+        "missing_information":  [
+                                    "The detailed transfer or descriptor error.",
+                                    "Whether the failed resource was the descriptor, a parent POM, or another referenced artifact."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-073",
+        "template_id":  "template-013",
+        "execution_group":  "execution-039",
+        "bug_family":  "missing-generated-type",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The saved compiler banner establishes a compilation failure while leaving its diagnostic unknown.",
+        "acceptable_next_steps":  [
+                                      "Capture the full compiler output from the failing command and locate the first source diagnostic."
+                                  ],
+        "missing_information":  [
+                                    "The file, line, and compiler diagnostic text.",
+                                    "Any missing symbol and its expected origin."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-074",
+        "template_id":  "template-001",
+        "execution_group":  "execution-001",
+        "bug_family":  "artifact-version-unavailable",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "existing_fixture",
+                           "source_fixture":  "src/test/resources/fixtures/logs/dependency.log"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The existing sanitized fixture shows that dependency resolution could not locate the requested test artifact.",
+        "acceptable_next_steps":  [
+                                      "Check the requested test-scope version in the effective POM and the configured repository index.",
+                                      "Verify that the exact artifact was published to the repository used by the build."
+                                  ],
+        "expected_observation":  "Maven failed to find example:sample-library:jar:1.0 in the configured fixture repository.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  5,
+                              "quote":  "[ERROR] Failed to execute goal on project fixture: Could not resolve dependencies for project example:fixture:jar:1.0\n[ERROR] dependency: example:sample-library:jar:1.0 (test)\n[ERROR]     Could not find artifact example:sample-library:jar:1.0 in fixture repository"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-075",
+        "template_id":  "template-024",
+        "execution_group":  "execution-068",
+        "bug_family":  "window-boundary-selection",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The simulated interval selection differs at its lower boundary.",
+        "acceptable_next_steps":  [
+                                      "Reproduce with one event exactly on each boundary.",
+                                      "Inspect the range predicate\u0027s inclusive and exclusive comparisons."
+                                  ],
+        "expected_observation":  "The fixture reports the lower edge event included. The event-count assertion expected 3 and returned 4.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  4,
+                              "quote":  "[test] Window 10:00:00Z to 10:05:00Z with exclusive start 10:00:00Z\n[test] Boundary event at 10:00:00Z: lower edge event included\norg.opentest4j.AssertionFailedError: selected event count ==\u003e expected: \u003c3\u003e but was: \u003c4\u003e\n    at example.schedule.WindowSelectionTest.excludesLowerBoundary(WindowSelectionTest.java:63)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-076",
+        "template_id":  "template-008",
+        "execution_group":  "execution-025",
+        "bug_family":  "header-canonicalization",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "ASSERTION_ERROR",
+        "evidence_sufficiency":  "INSUFFICIENT",
+        "label_basis":  "The runner captured the assertion but skipped the names involved.",
+        "acceptable_next_steps":  [
+                                      "Retrieve the unabridged comparison from the test and inspect the producer\u0027s header normalization."
+                                  ],
+        "missing_information":  [
+                                    "The header keys in each collection.",
+                                    "The expected casing and separator rules for the mismatched key."
+                                ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-077",
+        "template_id":  "template-011",
+        "execution_group":  "execution-032",
+        "bug_family":  "java-language-level",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The fixture source uses a text block and the compiler is configured for Java 11 syntax.",
+        "acceptable_next_steps":  [
+                                      "Check the supported language level for the module.",
+                                      "Align the source construct or compiler release with that declared level."
+                                  ],
+        "expected_observation":  "The Java 11 source configuration rejects a text block in ExampleText.java.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  1,
+                              "end_line":  5,
+                              "quote":  "[INFO] Compiler release option: 11\nsrc/main/java/example/config/ExampleText.java:7: error: text blocks are not supported in -source 11\n    String sample = \"\"\"\n                    ^\n  (use -source 15 or higher to enable text blocks)"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-078",
+        "template_id":  "template-013",
+        "execution_group":  "execution-037",
+        "bug_family":  "missing-generated-type",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "COMPILATION_ERROR",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "The compiler\u0027s symbol diagnostic is the basis for the classification.",
+        "acceptable_next_steps":  [
+                                      "Check the import or definition of PreviewType and whether it is available in the compile source roots.",
+                                      "Inspect code generation for the missing class if it is expected to be generated."
+                                  ],
+        "expected_observation":  "At Checkout.java line 12, javac cannot resolve the class PreviewType referenced by Checkout.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  4,
+                              "end_line":  6,
+                              "quote":  "[ERROR] src/main/java/example/Checkout.java:[12,9] cannot find symbol\n[ERROR]   symbol:   class PreviewType\n[ERROR]   location: class example.Checkout"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "case-079",
+        "template_id":  "template-001",
+        "execution_group":  "execution-002",
+        "bug_family":  "artifact-version-unavailable",
+        "synthetic":  true,
+        "provenance":  {
+                           "origin":  "authored_synthetic"
+                       },
+        "expected_category":  "MISSING_DEPENDENCY",
+        "evidence_sufficiency":  "SUPPORTED",
+        "label_basis":  "Version 1.1 is the unavailable coordinate in this variant of the repository lookup.",
+        "acceptable_next_steps":  [
+                                      "Look for version 1.1 in the repository index and check the effective version declaration."
+                                  ],
+        "expected_observation":  "The dependency lookup requests example:sample-library:jar:1.1 and the fixture repository cannot find it.",
+        "citations":  [
+                          {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  5,
+                              "quote":  "[ERROR] Failed to execute goal on project fixture: Could not resolve dependencies for project example:fixture:jar:1.0\n[ERROR] dependency: example:sample-library:jar:1.1 (test)\n[ERROR]     Could not find artifact example:sample-library:jar:1.1 in fixture repository"
+                          }
+                      ],
+        "review_status":  "reviewed"
+    }
+]

@@ -1,0 +1,3 @@
+[INFO] Resolving example:test-mappings:jar:1.0.0
+[ERROR] Could not transfer artifact example:test-mappings:jar:1.0.0 from/to example-releases
+[collector] Nested transfer errors suppressed

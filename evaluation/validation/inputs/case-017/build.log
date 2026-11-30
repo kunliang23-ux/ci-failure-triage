@@ -1,0 +1,4 @@
+[INFO] Compiling 7 changed Java sources
+[ERROR] src/main/java/example/text/TemplateOptions.java:[29,16] incompatible types: java.util.Optional<java.lang.String> cannot be converted to java.lang.String
+[ERROR] 1 error
+[INFO] BUILD FAILURE

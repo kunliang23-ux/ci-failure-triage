@@ -1,0 +1,6 @@
+[INFO] Store integration test using the test-runtime classpath
+[ERROR] example.storage.StoreDriverTest.opensBatchStore -- Time elapsed: 0.032 s <<< ERROR!
+java.lang.NoClassDefFoundError: example/storage/BatchDriver
+    at example.storage.StoreDriverTest.opensBatchStore(StoreDriverTest.java:42)
+Caused by: java.lang.ClassNotFoundException: example.storage.BatchDriver
+    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)

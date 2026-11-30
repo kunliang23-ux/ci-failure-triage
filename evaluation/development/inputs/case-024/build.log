@@ -1,0 +1,4 @@
+[INFO] Downloading from mirror-fixture: https://packages.example.invalid/mirror-fixture/example/tiles-api/2.6.1/tiles-api-2.6.1.jar
+[ERROR] Could not transfer artifact example:tiles-api:jar:2.6.1 from/to mirror-fixture
+[ERROR]   Checksum validation failed, expected 9f6d53c43bc39081c8cbe5d09abf0a407a631c31 but is 3d691a3ac333fa211e4c2ef54fd30b1fbe707f36
+[INFO] BUILD FAILURE

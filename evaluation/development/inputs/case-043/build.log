@@ -1,0 +1,2 @@
+[runner] Build worker disconnected during verify
+[collector] Worker output ended before test reports were collected

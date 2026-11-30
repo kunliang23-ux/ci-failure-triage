@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.storage.StoreDriverTest" tests="1" failures="0" errors="1" skipped="0" time="0.032">
+  <testcase classname="example.storage.StoreDriverTest" name="opensStreamStore" time="0.032">
+    <error type="java.lang.NoClassDefFoundError" message="example/storage/StreamDriver">java.lang.NoClassDefFoundError: example/storage/StreamDriver
+    at example.storage.StoreDriverTest.opensStreamStore(StoreDriverTest.java:68)</error>
+  </testcase>
+</testsuite>

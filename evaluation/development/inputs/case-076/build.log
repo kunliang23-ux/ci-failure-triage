@@ -1,0 +1,4 @@
+[verify] Checking the exported header map
+java.lang.AssertionError: header collection differs
+    at example.protocol.HeaderProjectionTest.comparesCollection(HeaderProjectionTest.java:86)
+[verify] Header dump omitted by this runner

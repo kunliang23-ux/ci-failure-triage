@@ -1,0 +1,4 @@
+[verify] Serializing a single configured header
+java.lang.AssertionError: projected header name ==> expected: <X-Payload-Mode> but was: <x_payload_mode>
+    at example.protocol.HeaderProjectionTest.preservesSeparator(HeaderProjectionTest.java:29)
+[verify] preservesSeparator finished with a failed assertion

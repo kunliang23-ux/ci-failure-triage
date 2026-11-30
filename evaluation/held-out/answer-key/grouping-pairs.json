@@ -1,0 +1,92 @@
+[
+    {
+        "id":  "pair-001",
+        "same_group":  true,
+        "reason":  "The service type, missing provider, and message match. Both traces point to the same provider lookup diagnostic.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  5,
+                              "quote":  "[ERROR] example.export.WriterDiscoveryTest.loadsConfiguredWriter -- Time elapsed: 0.006 s \u003c\u003c\u003c ERROR!\njava.util.ServiceConfigurationError: example.spi.Writer: Provider example.adapters.BufferedWriter not found\n    at java.base/java.util.ServiceLoader.fail(ServiceLoader.java:593)\n    at example.export.WriterDiscoveryTest.loadsConfiguredWriter(WriterDiscoveryTest.java:57)"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  2,
+                               "end_line":  5,
+                               "quote":  "[ERROR] example.export.WriterDiscoveryTest.loadsConfiguredWriter -- Time elapsed: 0.012 s \u003c\u003c\u003c ERROR!\njava.util.ServiceConfigurationError: example.spi.Writer: Provider example.adapters.BufferedWriter not found\n    at java.base/java.util.ServiceLoader.fail(ServiceLoader.java:593)\n    at example.export.WriterDiscoveryTest.loadsConfiguredWriter(WriterDiscoveryTest.java:64)"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-003",
+        "same_group":  true,
+        "reason":  "The compiler location, package, module pair, and export restriction match. The surrounding build progress differs.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  4,
+                              "quote":  "[ERROR] src/main/java/example/math/client/VectorView.java:[5,20] package example.math.spi is not visible\n  (package example.math.spi is declared in module example.math.engine, which does not export it to module example.math.client)"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  3,
+                               "end_line":  4,
+                               "quote":  "[ERROR] src/main/java/example/math/client/VectorView.java:[5,20] package example.math.spi is not visible\n  (package example.math.spi is declared in module example.math.engine, which does not export it to module example.math.client)"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-006",
+        "same_group":  false,
+        "reason":  "The same generic socket-bind exception appears for different listeners and ports. UNKNOWN findings stay separate.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  5,
+                              "quote":  "[ERROR] example.preview.ListenerLifecycleTest.startsPreviewListener -- Time elapsed: 0.004 s \u003c\u003c\u003c ERROR!\njava.net.BindException: Address already in use\n    at java.base/sun.nio.ch.Net.bind0(Native Method)\n    at example.preview.ListenerLifecycleTest.startsPreviewListener(ListenerLifecycleTest.java:40)"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  2,
+                               "end_line":  5,
+                               "quote":  "[ERROR] example.preview.ListenerLifecycleTest.startsEventListener -- Time elapsed: 0.004 s \u003c\u003c\u003c ERROR!\njava.net.BindException: Address already in use\n    at java.base/sun.nio.ch.Net.bind0(Native Method)\n    at example.preview.ListenerLifecycleTest.startsEventListener(ListenerLifecycleTest.java:56)"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-008",
+        "same_group":  false,
+        "reason":  "An out-of-order ACK and an absent ACK have different actual lists and point to different observations.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  3,
+                              "end_line":  5,
+                              "quote":  "[ERROR] example.events.DispatchJournalTest.dispatchesCloseAfterAck -- Time elapsed: 0.014 s \u003c\u003c\u003c FAILURE!\norg.opentest4j.AssertionFailedError: recorded events ==\u003e expected: \u003c[OPEN, ACK, CLOSE]\u003e but was: \u003c[OPEN, CLOSE, ACK]\u003e\n    at example.events.DispatchJournalTest.dispatchesCloseAfterAck(DispatchJournalTest.java:72)"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  3,
+                               "end_line":  5,
+                               "quote":  "[ERROR] example.events.DispatchJournalTest.waitsForAckBeforeClose -- Time elapsed: 0.014 s \u003c\u003c\u003c FAILURE!\norg.opentest4j.AssertionFailedError: recorded events ==\u003e expected: \u003c[OPEN, ACK, CLOSE]\u003e but was: \u003c[OPEN, CLOSE]\u003e\n    at example.events.DispatchJournalTest.waitsForAckBeforeClose(DispatchJournalTest.java:72)"
+                           },
+        "review_status":  "reviewed"
+    },
+    {
+        "id":  "pair-010",
+        "same_group":  true,
+        "reason":  "The JUnit timeout type, message, and 80 millisecond budget match. Elapsed time and frames are presentation context.",
+        "left_evidence":  {
+                              "file":  "build.log",
+                              "start_line":  2,
+                              "end_line":  5,
+                              "quote":  "[ERROR] example.queue.AckLatchTest.acknowledgesOneRecord -- Time elapsed: 0.081 s \u003c\u003c\u003c ERROR!\norg.junit.runners.model.TestTimedOutException: test timed out after 80 milliseconds\n    at java.base/java.util.concurrent.CountDownLatch.await(CountDownLatch.java:230)\n    at example.queue.AckLatchTest.acknowledgesOneRecord(AckLatchTest.java:26)"
+                          },
+        "right_evidence":  {
+                               "file":  "build.log",
+                               "start_line":  2,
+                               "end_line":  5,
+                               "quote":  "[ERROR] example.queue.AckLatchTest.acknowledgesOneRecord -- Time elapsed: 0.085 s \u003c\u003c\u003c ERROR!\norg.junit.runners.model.TestTimedOutException: test timed out after 80 milliseconds\n    at java.base/java.util.concurrent.CountDownLatch.await(CountDownLatch.java:230)\n    at example.queue.AckLatchTest.acknowledgesOneRecord(AckLatchTest.java:39)"
+                           },
+        "review_status":  "reviewed"
+    }
+]

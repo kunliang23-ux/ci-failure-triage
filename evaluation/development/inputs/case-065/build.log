@@ -1,0 +1,6 @@
+[test] Socket connected; waiting for the response frame
+[test] Socket read timeout configured to 200 ms
+[ERROR] example.transport.FrameSocketTest.readsReplyFrame -- Time elapsed: 0.200 s <<< ERROR!
+java.net.SocketTimeoutException: Read timed out
+    at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:288)
+    at example.transport.FrameSocketTest.readsReplyFrame(FrameSocketTest.java:73)

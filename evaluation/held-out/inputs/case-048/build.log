@@ -1,0 +1,5 @@
+[INFO] Replaying a three-step dispatch against the in-memory journal
+[INFO] Recorder: No acknowledgement in the captured list
+[ERROR] example.events.DispatchJournalTest.waitsForAckBeforeClose -- Time elapsed: 0.014 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: recorded events ==> expected: <[OPEN, ACK, CLOSE]> but was: <[OPEN, CLOSE]>
+    at example.events.DispatchJournalTest.waitsForAckBeforeClose(DispatchJournalTest.java:72)

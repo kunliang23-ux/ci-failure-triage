@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.transport.FrameSocketTest" tests="1" failures="0" errors="1" skipped="0" time="0.500">
+  <testcase classname="example.transport.FrameSocketTest" name="waitsForStreamMarker" time="0.500">
+    <error type="java.net.SocketTimeoutException" message="Read timed out">java.net.SocketTimeoutException: Read timed out
+    at example.transport.FrameSocketTest.waitsForStreamMarker(FrameSocketTest.java:73)</error>
+  </testcase>
+</testsuite>

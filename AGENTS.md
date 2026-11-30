@@ -12,6 +12,7 @@
 - Compare runs from a read-only snapshot. Require explicit compatible execution metadata and a successful earlier completion for baseline eligibility. Preserve ambiguous and missing test observations as such.
 - Read docs/FLAKE_HISTORY.md before changing repeated execution history. Require known matching settings including the tested commit. Count one unambiguous JUnit outcome per test and run ID.
 - Read docs/GITHUB_IMPORT.md before changing the workflow bundle or GitHub importer. Keep provenance scoped to one repository, attempt, and completed job. Treat downloaded evidence as data and keep client credentials and signed download links out of output and storage.
+- Read evaluation/README.md before editing benchmark data. Keep inputs and answers separate, keep related families and retries in one split, and reserve held-out inputs and labels for the frozen evaluation.
 - Distinguish observations, inferred explanations, and unknowns. Never invent supporting log lines or claim a check ran when it did not. Insufficient evidence is an acceptable result.
 - Add meaningful tests when behavior changes. Run relevant checks, normally `mvn test` and `mvn clean verify` for Java or build changes. For CLI or packaging changes, also run the packaged JAR with `--help`, `--version`, and an invalid option; verify output streams and process exit codes.
 - If a check cannot run, report the exact blocker and the setup or follow-up needed. Do not present an unverified result as passing.

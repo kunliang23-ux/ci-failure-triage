@@ -1,0 +1,5 @@
+[INFO] Replaying a three-step dispatch against the in-memory journal
+[INFO] Recorder: Ack callback logged after close
+[ERROR] example.events.DispatchJournalTest.dispatchesCloseAfterAck -- Time elapsed: 0.014 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: recorded events ==> expected: <[OPEN, ACK, CLOSE]> but was: <[OPEN, CLOSE, ACK]>
+    at example.events.DispatchJournalTest.dispatchesCloseAfterAck(DispatchJournalTest.java:72)

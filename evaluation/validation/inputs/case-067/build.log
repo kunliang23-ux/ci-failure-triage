@@ -1,0 +1,3 @@
+[test] Starting channel negotiation checks
+java.util.concurrent.TimeoutException: handshake test exceeded its deadline
+[collector] Details discarded after process exit

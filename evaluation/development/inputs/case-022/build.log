@@ -1,0 +1,5 @@
+[INFO] Collecting dependency descriptors for example:worksheet:jar:2.0
+[ERROR] Failed to read artifact descriptor for example:grid-io:jar:2.0
+[ERROR]   Non-resolvable parent POM for example:grid-io:2.0
+[ERROR]   Could not find artifact example:io-parent:pom:7.2 in example-releases
+[INFO] BUILD FAILURE

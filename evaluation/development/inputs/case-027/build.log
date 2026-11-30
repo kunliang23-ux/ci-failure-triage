@@ -1,0 +1,3 @@
+[INFO] Compiler: javac 17.0.10
+[INFO] Compiler arguments: --release 21
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile on project sample: Fatal error compiling: error: release version 21 not supported

@@ -1,0 +1,4 @@
+[test] Window 10:00:00Z to 10:05:00Z with inclusive end 10:05:00Z
+[test] Boundary event at 10:05:00Z: upper edge event omitted
+org.opentest4j.AssertionFailedError: selected event count ==> expected: <3> but was: <2>
+    at example.schedule.WindowSelectionTest.includesUpperBoundary(WindowSelectionTest.java:63)

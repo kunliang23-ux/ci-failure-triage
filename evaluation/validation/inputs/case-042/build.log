@@ -1,0 +1,4 @@
+[INFO] Compiling mapper tests
+[ERROR] src/test/java/example/text/MapperTest.java:[33,24] incompatible types: bad return type in lambda expression
+[ERROR]     java.lang.String cannot be converted to java.time.Duration
+[INFO] BUILD FAILURE

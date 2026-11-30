@@ -1,0 +1,5 @@
+[test] Waiting for the acknowledgement latch after submitting one record
+[ERROR] example.queue.AckLatchTest.acknowledgesOneRecord -- Time elapsed: 0.085 s <<< ERROR!
+org.junit.runners.model.TestTimedOutException: test timed out after 80 milliseconds
+    at java.base/java.util.concurrent.CountDownLatch.await(CountDownLatch.java:230)
+    at example.queue.AckLatchTest.acknowledgesOneRecord(AckLatchTest.java:39)

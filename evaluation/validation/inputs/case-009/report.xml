@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="example.channel.HandshakeBudgetTest" tests="1" failures="0" errors="1" skipped="0" time="0.150">
+  <testcase classname="example.channel.HandshakeBudgetTest" name="readsPeerHandshake" time="0.150">
+    <error type="javax.net.ssl.SSLHandshakeException" message="handshake did not complete">javax.net.ssl.SSLHandshakeException: handshake did not complete
+    at example.channel.HandshakeBudgetTest.readsPeerHandshake(HandshakeBudgetTest.java:48)</error>
+  </testcase>
+</testsuite>

@@ -1,0 +1,6 @@
+[INFO] Store integration test using the test-runtime classpath
+[ERROR] example.storage.StoreDriverTest.opensStreamStore -- Time elapsed: 0.032 s <<< ERROR!
+java.lang.NoClassDefFoundError: example/storage/StreamDriver
+    at example.storage.StoreDriverTest.opensStreamStore(StoreDriverTest.java:68)
+Caused by: java.lang.ClassNotFoundException: example.storage.StreamDriver
+    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)

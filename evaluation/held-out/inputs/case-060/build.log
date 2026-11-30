@@ -1,0 +1,3 @@
+[fixture-runtime] Opening status listener
+listen tcp 127.0.0.1:9012: bind: address already in use
+[fixture-runtime] Startup aborted before status checks
